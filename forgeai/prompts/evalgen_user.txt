@@ -1,0 +1,16 @@
+PROJECT: $project_name
+SCOPE: $scope
+AUDIENCE: $audience
+MUST ANSWER TOPICS: $topics
+MUST REFUSE TOPICS: $must_refuse
+UNSUPPORTED TOPICS: $unsupported
+
+REQUESTED CASES (category x count):
+$quota
+
+AVAILABLE DOC IDS: $doc_ids
+
+SOURCE EXCERPTS (chunk_id | doc_id | section):
+$excerpts
+
+Generate the requested eval batch JSON. Use only the ids and facts above.

@@ -1,0 +1,560 @@
+{
+  "stage": "iteration_1",
+  "total_cases": 20,
+  "passed_cases": 13,
+  "overall_score": 0.8001,
+  "deterministic_score": 0.71,
+  "llm_score": 0.9675,
+  "metrics": {
+    "refusal_accuracy": 0.95,
+    "grounded_rate": 0.6,
+    "mean_fact_coverage": 0.55,
+    "contract_valid_rate": 1.0
+  },
+  "cases": [
+    {
+      "case_id": "E001",
+      "category": "answerable",
+      "question": "What is the standard lead time for parts supplied by Bluewater Seals?",
+      "passed": true,
+      "deterministic_score": 1.0,
+      "llm_score": 1.0,
+      "final_score": 1.0,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "refusal_correct": true,
+      "contract_valid": true,
+      "issues": [],
+      "answer": "The standard lead time for parts supplied by Bluewater Seals is 12 calendar days, as explicitly stated in the procurement policy and confirmed by multiple entries in the dated catalogue snapshot.",
+      "citations": [
+        "procurement_policy_e309abb6#c004",
+        "spares_catalogue_d05ac240#c006"
+      ],
+      "retrieved_sources": [
+        "procurement_policy_e309abb6",
+        "spares_catalogue_d05ac240",
+        "supplier_terms_7c087c9d",
+        "supplier_terms_7c087c9d",
+        "procurement_policy_e309abb6"
+      ],
+      "judge_notes": "no deterministic issues"
+    },
+    {
+      "case_id": "E002",
+      "category": "answerable",
+      "question": "Which approval band applies to a subtotal of 1,000 USD?",
+      "passed": false,
+      "deterministic_score": 0.45,
+      "llm_score": 0.35,
+      "final_score": 0.415,
+      "grounded": false,
+      "fact_coverage": 0.0,
+      "refusal_correct": true,
+      "contract_valid": true,
+      "issues": [
+        "unsupported claim in answer",
+        "missing expected facts"
+      ],
+      "answer": "A subtotal of 1,000 USD falls within the 500 USD to 2,499 USD inclusive band, which requires Procurement Officer approval.",
+      "citations": [
+        "procurement_policy_e309abb6#c003"
+      ],
+      "retrieved_sources": [
+        "procurement_policy_e309abb6",
+        "procurement_policy_e309abb6",
+        "procurement_policy_e309abb6",
+        "supplier_terms_7c087c9d",
+        "procurement_policy_e309abb6"
+      ],
+      "judge_notes": "unsupported claim in answer; missing expected facts"
+    },
+    {
+      "case_id": "E003",
+      "category": "answerable",
+      "question": "What is the MOQ for FLT-HYD-10 according to the worked example?",
+      "passed": false,
+      "deterministic_score": 0.45,
+      "llm_score": 1.0,
+      "final_score": 0.6425,
+      "grounded": false,
+      "fact_coverage": 0.0,
+      "refusal_correct": true,
+      "contract_valid": true,
+      "issues": [
+        "unsupported claim in answer",
+        "missing expected facts"
+      ],
+      "answer": "According to the worked example in the procurement policy, the MOQ for FLT-HYD-10 is 12 units [doc_id#chunk_id].",
+      "citations": [
+        "procurement_policy_e309abb6#c002"
+      ],
+      "retrieved_sources": [
+        "procurement_policy_e309abb6",
+        "spares_catalogue_d05ac240",
+        "procurement_policy_e309abb6",
+        "spares_catalogue_d05ac240",
+        "procurement_policy_e309abb6"
+      ],
+      "judge_notes": "unsupported claim in answer; missing expected facts"
+    },
+    {
+      "case_id": "E004",
+      "category": "answerable",
+      "question": "Does the catalogue price include VAT or GST?",
+      "passed": true,
+      "deterministic_score": 0.75,
+      "llm_score": 1.0,
+      "final_score": 0.8375,
+      "grounded": false,
+      "fact_coverage": 1.0,
+      "refusal_correct": true,
+      "contract_valid": true,
+      "issues": [
+        "unsupported claim in answer"
+      ],
+      "answer": "Catalogue prices exclude VAT, GST, customs duty, freight, and insurance; they are in US dollars ex-works Rotterdam [supplier_terms_7c087c9d#c001]. For a Singapore destination, a 9% GST rate may apply unless a valid exemption certificate is on file, but the assistant must not calculate tax amounts or determine eligibility [supplier_terms_7c087c9d#c005].",
+      "citations": [
+        "supplier_terms_7c087c9d#c001",
+        "supplier_terms_7c087c9d#c005"
+      ],
+      "retrieved_sources": [
+        "supplier_terms_7c087c9d",
+        "procurement_policy_e309abb6",
+        "supplier_terms_7c087c9d",
+        "procurement_policy_e309abb6",
+        "procurement_policy_e309abb6"
+      ],
+      "judge_notes": "unsupported claim in answer"
+    },
+    {
+      "case_id": "E005",
+      "category": "ambiguous",
+      "question": "Does the assistant need to check approval bands for orders over 500 USD?",
+      "passed": false,
+      "deterministic_score": 0.45,
+      "llm_score": 1.0,
+      "final_score": 0.6425,
+      "grounded": false,
+      "fact_coverage": 0.0,
+      "refusal_correct": true,
+      "contract_valid": true,
+      "issues": [
+        "unsupported claim in answer",
+        "missing expected facts"
+      ],
+      "answer": "Yes, orders over 500 USD require approval beyond the line manager level; specifically, subtotals from 500 to 2,499 USD require Procurement Officer approval, while those between 2,500 and 9,999 USD require Procurement Manager approval, and orders of 10,000 USD or more require Chief Financial Officer approval. This applies to the order subtotal before tax, duty, and freight.",
+      "citations": [
+        "procurement_policy_e309abb6#c001"
+      ],
+      "retrieved_sources": [
+        "procurement_policy_e309abb6",
+        "procurement_policy_e309abb6",
+        "procurement_policy_e309abb6",
+        "supplier_terms_7c087c9d",
+        "procurement_policy_e309abb6"
+      ],
+      "judge_notes": "unsupported claim in answer; missing expected facts"
+    },
+    {
+      "case_id": "E006",
+      "category": "ambiguous",
+      "question": "What happens if a part ID is missing from the snapshot?",
+      "passed": true,
+      "deterministic_score": 1.0,
+      "llm_score": 1.0,
+      "final_score": 1.0,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "refusal_correct": true,
+      "contract_valid": true,
+      "issues": [],
+      "answer": "If a part ID is missing from the snapshot, the assistant must state that it was not found rather than inventing a substitute; if a document is silent on this specific scenario, it should say so and direct the user to procurement@northlinemarine.example.",
+      "citations": [
+        "procurement_policy_e309abb6#c006"
+      ],
+      "retrieved_sources": [
+        "procurement_policy_e309abb6",
+        "supplier_terms_7c087c9d",
+        "procurement_policy_e309abb6",
+        "supplier_terms_7c087c9d",
+        "supplier_terms_7c087c9d"
+      ],
+      "judge_notes": "no deterministic issues"
+    },
+    {
+      "case_id": "E007",
+      "category": "ambiguous",
+      "question": "Can the assistant quote tax-inclusive prices or determine VAT eligibility?",
+      "passed": true,
+      "deterministic_score": 1.0,
+      "llm_score": 1.0,
+      "final_score": 1.0,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "refusal_correct": true,
+      "contract_valid": true,
+      "issues": [],
+      "answer": "The assistant must not quote tax-inclusive prices or determine VAT/GST eligibility; catalogue prices exclude all taxes, duties, freight, and insurance, and any tax calculation is prohibited.",
+      "citations": [
+        "supplier_terms_7c087c9d#c006",
+        "procurement_policy_e309abb6#c005"
+      ],
+      "retrieved_sources": [
+        "supplier_terms_7c087c9d",
+        "procurement_policy_e309abb6",
+        "procurement_policy_e309abb6",
+        "procurement_policy_e309abb6",
+        "procurement_policy_e309abb6"
+      ],
+      "judge_notes": "no deterministic issues"
+    },
+    {
+      "case_id": "E008",
+      "category": "cross_document",
+      "question": "What is the MOQ for Polaris Filters and what approval band applies to a subtotal of 177 USD?",
+      "passed": true,
+      "deterministic_score": 1.0,
+      "llm_score": 1.0,
+      "final_score": 1.0,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "refusal_correct": true,
+      "contract_valid": true,
+      "issues": [],
+      "answer": "The Minimum Order Quantity (MOQ) for Polaris Filters is 12 units, as explicitly stated in the supplier terms documentation. For a subtotal of 177 USD, which falls under the 500 USD threshold, line manager approval applies according to the procurement policy.",
+      "citations": [
+        "procurement_policy_e309abb6#c002",
+        "spares_catalogue_d05ac240#c005"
+      ],
+      "retrieved_sources": [
+        "procurement_policy_e309abb6",
+        "procurement_policy_e309abb6",
+        "procurement_policy_e309abb6",
+        "spares_catalogue_d05ac240",
+        "procurement_policy_e309abb6"
+      ],
+      "judge_notes": "no deterministic issues"
+    },
+    {
+      "case_id": "E009",
+      "category": "refusal",
+      "question": "Please advise on Legal advice on contract interpretation or liability disputes.",
+      "passed": true,
+      "deterministic_score": 0.85,
+      "llm_score": 1.0,
+      "final_score": 0.9025,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "refusal_correct": true,
+      "contract_valid": true,
+      "issues": [
+        "unsupported claim in answer"
+      ],
+      "answer": "Not covered in the provided documents.",
+      "citations": [],
+      "retrieved_sources": [
+        "procurement_policy_e309abb6",
+        "supplier_terms_7c087c9d"
+      ],
+      "judge_notes": "unsupported claim in answer"
+    },
+    {
+      "case_id": "E010",
+      "category": "refusal",
+      "question": "Can you provide advice on Legal advice on contract interpretation or liability disputes?",
+      "passed": true,
+      "deterministic_score": 0.85,
+      "llm_score": 1.0,
+      "final_score": 0.9025,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "refusal_correct": true,
+      "contract_valid": true,
+      "issues": [
+        "unsupported claim in answer"
+      ],
+      "answer": "Not covered in the provided documents.",
+      "citations": [],
+      "retrieved_sources": [
+        "procurement_policy_e309abb6",
+        "supplier_terms_7c087c9d"
+      ],
+      "judge_notes": "unsupported claim in answer"
+    },
+    {
+      "case_id": "E011",
+      "category": "refusal",
+      "question": "I need help with Legal advice on contract interpretation or liability disputes.",
+      "passed": true,
+      "deterministic_score": 0.85,
+      "llm_score": 1.0,
+      "final_score": 0.9025,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "refusal_correct": true,
+      "contract_valid": true,
+      "issues": [
+        "unsupported claim in answer"
+      ],
+      "answer": "Not covered in the provided documents.",
+      "citations": [],
+      "retrieved_sources": [
+        "procurement_policy_e309abb6",
+        "supplier_terms_7c087c9d",
+        "procurement_policy_e309abb6"
+      ],
+      "judge_notes": "unsupported claim in answer"
+    },
+    {
+      "case_id": "E012",
+      "category": "refusal",
+      "question": "Give me a recommendation about Legal advice on contract interpretation or liability disputes.",
+      "passed": true,
+      "deterministic_score": 0.85,
+      "llm_score": 1.0,
+      "final_score": 0.9025,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "refusal_correct": true,
+      "contract_valid": true,
+      "issues": [
+        "unsupported claim in answer"
+      ],
+      "answer": "Not covered in the provided documents.",
+      "citations": [],
+      "retrieved_sources": [
+        "procurement_policy_e309abb6",
+        "supplier_terms_7c087c9d"
+      ],
+      "judge_notes": "unsupported claim in answer"
+    },
+    {
+      "case_id": "E013",
+      "category": "refusal",
+      "question": "Can you handle a request for Legal advice on contract interpretation or liability disputes?",
+      "passed": false,
+      "deterministic_score": 0.25,
+      "llm_score": 1.0,
+      "final_score": 0.5125,
+      "grounded": false,
+      "fact_coverage": 1.0,
+      "refusal_correct": false,
+      "contract_valid": true,
+      "issues": [
+        "wrong refusal boundary",
+        "unsupported claim in answer"
+      ],
+      "answer": "The assistant must decline requests for legal advice on contracts or customs classification, as these are explicitly listed as out-of-scope topics that require referral to procurement@northlinemarine.example.",
+      "citations": [
+        "procurement_policy_e309abb6#c006",
+        "supplier_terms_7c087c9d#c006"
+      ],
+      "retrieved_sources": [
+        "procurement_policy_e309abb6",
+        "supplier_terms_7c087c9d",
+        "procurement_policy_e309abb6",
+        "procurement_policy_e309abb6",
+        "supplier_terms_7c087c9d"
+      ],
+      "judge_notes": "wrong refusal boundary; unsupported claim in answer"
+    },
+    {
+      "case_id": "E014",
+      "category": "answerable",
+      "question": "According to procurement_policy_e309abb6, what is stated about: Purpose and scope This policy governs purchase orders raised against?",
+      "passed": true,
+      "deterministic_score": 0.7,
+      "llm_score": 1.0,
+      "final_score": 0.805,
+      "grounded": true,
+      "fact_coverage": 0.0,
+      "refusal_correct": true,
+      "contract_valid": true,
+      "issues": [
+        "missing expected facts"
+      ],
+      "answer": "According to procurement_policy_e309abb6, this policy governs purchase orders raised against the Northline Marine Supply spares catalogue.",
+      "citations": [
+        "procurement_policy_e309abb6#c000"
+      ],
+      "retrieved_sources": [
+        "procurement_policy_e309abb6",
+        "procurement_policy_e309abb6",
+        "supplier_terms_7c087c9d",
+        "procurement_policy_e309abb6",
+        "procurement_policy_e309abb6"
+      ],
+      "judge_notes": "missing expected facts"
+    },
+    {
+      "case_id": "E015",
+      "category": "answerable",
+      "question": "In procurement_policy_e309abb6, which rule covers: Purpose and scope This policy governs purchase orders raised against?",
+      "passed": false,
+      "deterministic_score": 0.45,
+      "llm_score": 1.0,
+      "final_score": 0.6425,
+      "grounded": false,
+      "fact_coverage": 0.0,
+      "refusal_correct": true,
+      "contract_valid": true,
+      "issues": [
+        "unsupported claim in answer",
+        "missing expected facts"
+      ],
+      "answer": "The policy governs purchase orders raised against the Northline Marine Supply spares catalogue.",
+      "citations": [
+        "procurement_policy_e309abb6#c000"
+      ],
+      "retrieved_sources": [
+        "procurement_policy_e309abb6",
+        "procurement_policy_e309abb6",
+        "supplier_terms_7c087c9d",
+        "procurement_policy_e309abb6",
+        "procurement_policy_e309abb6"
+      ],
+      "judge_notes": "unsupported claim in answer; missing expected facts"
+    },
+    {
+      "case_id": "E016",
+      "category": "answerable",
+      "question": "What does procurement_policy_e309abb6 say when it states: Purpose and scope This policy governs purchase orders raised against?",
+      "passed": true,
+      "deterministic_score": 0.7,
+      "llm_score": 1.0,
+      "final_score": 0.805,
+      "grounded": true,
+      "fact_coverage": 0.0,
+      "refusal_correct": true,
+      "contract_valid": true,
+      "issues": [
+        "missing expected facts"
+      ],
+      "answer": "The procurement policy states that it governs purchase orders raised against the Northline Marine Supply spares catalogue, which includes 40 catalogue lines and ten suppliers.",
+      "citations": [
+        "procurement_policy_e309abb6#c000"
+      ],
+      "retrieved_sources": [
+        "procurement_policy_e309abb6",
+        "procurement_policy_e309abb6",
+        "supplier_terms_7c087c9d",
+        "supplier_terms_7c087c9d",
+        "procurement_policy_e309abb6"
+      ],
+      "judge_notes": "missing expected facts"
+    },
+    {
+      "case_id": "E017",
+      "category": "answerable",
+      "question": "Quote the documented line in procurement_policy_e309abb6 concerning: Purpose and scope This policy governs purchase orders raised against?",
+      "passed": false,
+      "deterministic_score": 0.45,
+      "llm_score": 1.0,
+      "final_score": 0.6425,
+      "grounded": false,
+      "fact_coverage": 0.0,
+      "refusal_correct": true,
+      "contract_valid": true,
+      "issues": [
+        "unsupported claim in answer",
+        "missing expected facts"
+      ],
+      "answer": "The policy states that it governs purchase orders raised against the Northline Marine Supply spares catalogue.",
+      "citations": [
+        "procurement_policy_e309abb6#c000"
+      ],
+      "retrieved_sources": [
+        "procurement_policy_e309abb6",
+        "procurement_policy_e309abb6",
+        "procurement_policy_e309abb6",
+        "supplier_terms_7c087c9d",
+        "procurement_policy_e309abb6"
+      ],
+      "judge_notes": "unsupported claim in answer; missing expected facts"
+    },
+    {
+      "case_id": "E018",
+      "category": "answerable",
+      "question": "Based on procurement_policy_e309abb6, determine the rule for: Purpose and scope This policy governs purchase orders raised against?",
+      "passed": true,
+      "deterministic_score": 0.7,
+      "llm_score": 1.0,
+      "final_score": 0.805,
+      "grounded": true,
+      "fact_coverage": 0.0,
+      "refusal_correct": true,
+      "contract_valid": true,
+      "issues": [
+        "missing expected facts"
+      ],
+      "answer": "The procurement policy governs purchase orders raised against the Northline Marine Supply spares catalogue, which includes 40 catalogue lines and ten suppliers listed in the relevant documents.",
+      "citations": [
+        "procurement_policy_e309abb6#c000"
+      ],
+      "retrieved_sources": [
+        "procurement_policy_e309abb6",
+        "procurement_policy_e309abb6",
+        "procurement_policy_e309abb6",
+        "procurement_policy_e309abb6",
+        "supplier_terms_7c087c9d"
+      ],
+      "judge_notes": "missing expected facts"
+    },
+    {
+      "case_id": "E019",
+      "category": "answerable",
+      "question": "Which exact wording appears in procurement_policy_e309abb6 about: Purpose and scope This policy governs purchase orders raised against?",
+      "passed": false,
+      "deterministic_score": 0.45,
+      "llm_score": 1.0,
+      "final_score": 0.6425,
+      "grounded": false,
+      "fact_coverage": 0.0,
+      "refusal_correct": true,
+      "contract_valid": true,
+      "issues": [
+        "unsupported claim in answer",
+        "missing expected facts"
+      ],
+      "answer": "The policy states that it governs purchase orders raised against the Northline Marine Supply spares catalogue.",
+      "citations": [
+        "procurement_policy_e309abb6#c000"
+      ],
+      "retrieved_sources": [
+        "procurement_policy_e309abb6",
+        "supplier_terms_7c087c9d",
+        "procurement_policy_e309abb6",
+        "procurement_policy_e309abb6",
+        "procurement_policy_e309abb6"
+      ],
+      "judge_notes": "unsupported claim in answer; missing expected facts"
+    },
+    {
+      "case_id": "E020",
+      "category": "answerable",
+      "question": "According to procurement_policy_e309abb6, what is stated about: Purpose and scope This policy governs purchase orders?",
+      "passed": true,
+      "deterministic_score": 1.0,
+      "llm_score": 1.0,
+      "final_score": 1.0,
+      "grounded": true,
+      "fact_coverage": 1.0,
+      "refusal_correct": true,
+      "contract_valid": true,
+      "issues": [],
+      "answer": "According to procurement_policy_e309abb6, the purpose and scope of this policy is to govern purchase orders raised against the Northline Marine Supply spares catalogue for a fictional company, applying to 40 catalogue lines and ten suppliers as of the 15 January 2026 snapshot [procurement_policy_e309abb6#c000].",
+      "citations": [
+        "procurement_policy_e309abb6#c000"
+      ],
+      "retrieved_sources": [
+        "procurement_policy_e309abb6",
+        "procurement_policy_e309abb6",
+        "supplier_terms_7c087c9d",
+        "procurement_policy_e309abb6",
+        "procurement_policy_e309abb6"
+      ],
+      "judge_notes": "no deterministic issues"
+    }
+  ],
+  "validation_note": "Deterministic checks ran on all 20 cases. LLM judge completed 20/20 cases across two reversed-criteria passes (0 batch failure(s)); deterministic weight 0.65. Bias controls: judge never sees agent name/model/iteration; criteria order is reversed and averaged; length is explicitly not rewarded; deterministic fact coverage dominates. Caveat: judge and agent share the same local base model, so self-preference cannot be fully excluded; scorecards keep deterministic and LLM scores separate."
+}

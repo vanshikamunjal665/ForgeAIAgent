@@ -1,0 +1,62 @@
+{
+  "run_id": "forgeai-20261125-223925-14d491",
+  "brief": "Build a ship-spares procurement assistant for Northline Marine Supply. It should answer questions from the supplied spares catalogue, supplier terms and procurement policy about part IDs, descriptions, stock snapshots, lead times, minimum order quantities, supplier payment and warranty terms, approval thresholds, tax and duty notes, and order totals. It must clearly label catalogue data as a dated snapshot rather than live pricing or live stock, and it must decline legal advice, customs classification, guaranteed delivery dates, personal HR questions and any request for facts outside the documents.",
+  "model": "qwen3.5:4b",
+  "base_url": "http://localhost:11434",
+  "created_at": "2026-11-25T22:39:25+00:00",
+  "documents": [
+    {
+      "doc_id": "procurement_policy_e309abb6",
+      "filename": "procurement_policy.md",
+      "kind": "md",
+      "chars": 5116,
+      "chunk_count": 7,
+      "sha256": "e309abb6ffccd48d03f966e570961b527f02a9e8773ce1d452342b5ac6fd4361",
+      "note": ""
+    },
+    {
+      "doc_id": "spares_catalogue_d05ac240",
+      "filename": "spares_catalogue.csv",
+      "kind": "csv",
+      "chars": 7055,
+      "chunk_count": 8,
+      "sha256": "d05ac240a2c65776a7b26b70cc9bb5ab6d88012a0dba5e2dafcee0312b852e01",
+      "note": ""
+    },
+    {
+      "doc_id": "supplier_terms_7c087c9d",
+      "filename": "supplier_terms.md",
+      "kind": "md",
+      "chars": 4988,
+      "chunk_count": 7,
+      "sha256": "7c087c9db88854b0b7e75efaeaf04a13cb7e15f666986427b4978c75c353c8f1",
+      "note": ""
+    }
+  ],
+  "status": "COMPLETED",
+  "provider_stats": {
+    "model": "qwen3.5:4b",
+    "api_calls": 102,
+    "failed_calls": 1,
+    "input_tokens": 188074,
+    "output_tokens": 21269,
+    "latency_ms": 919845,
+    "operations": [
+      "agent_answer",
+      "blueprint",
+      "critic_diagnosis",
+      "evalgen_ambiguous",
+      "evalgen_answerable",
+      "evalgen_cross_document",
+      "evalgen_refusal",
+      "intake",
+      "judge_pass1",
+      "judge_pass2"
+    ]
+  },
+  "notes": [
+    "Local-only: no API keys, no cloud fallback, no silent deterministic answer substitution.",
+    "12 eval case(s) used deterministic fallback from validated source sentences; this is reported in the eval summary."
+  ],
+  "error": ""
+}

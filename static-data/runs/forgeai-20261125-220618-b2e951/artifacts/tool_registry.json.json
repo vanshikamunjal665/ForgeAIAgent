@@ -1,0 +1,6 @@
+{
+  "path": "tool_registry.json",
+  "size": 157,
+  "truncated": false,
+  "content": "{\n  \"selected\": {},\n  \"justification_rules\": \"Registry tools are attached only on explicit brief signals; the generator may drop, but never add, tools.\"\n}"
+}

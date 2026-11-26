@@ -1,0 +1,41 @@
+part_id,description,category,unit_price_usd,stock_units,lead_time_days,supplier
+BRG-6204,Deep groove ball bearing 6204-2RS,bearings,18.50,240,10,Atlas Bearings
+BRG-6205,Deep groove ball bearing 6205-2RS,bearings,22.75,180,10,Atlas Bearings
+BRG-6306,Deep groove ball bearing 6306-ZZ,bearings,34.00,96,10,Atlas Bearings
+BRG-7210,Angular contact bearing 7210 BEP,bearings,68.40,48,10,Atlas Bearings
+BRG-TAPER-30205,Tapered roller bearing 30205,bearings,41.20,60,10,Atlas Bearings
+VALV-ISO50,ISO 50 mm ball valve FNPT 316 body,valves,126.00,42,14,Baltic Valve Works
+VALV-ISO80,ISO 80 mm ball valve FNPT 316 body,valves,214.50,18,14,Baltic Valve Works
+VALV-GATE-100,DN100 gate valve cast steel,valves,388.00,9,14,Baltic Valve Works
+VALV-CHECK-50,DN50 swing check valve,valves,96.75,65,14,Baltic Valve Works
+VALV-BUTTER-150,DN150 butterfly valve EPDM seat,valves,272.25,12,14,Baltic Valve Works
+PUMP-CENT-15,Centrifugal pump 15 m3/h 230 V,pumps,1240.00,6,21,Orca Pump Co
+PUMP-CENT-30,Centrifugal pump 30 m3/h 400 V,pumps,1885.00,3,21,Orca Pump Co
+PUMP-DIA-8,Diaphragm pump 8 L/min air driven,pumps,465.50,22,21,Orca Pump Co
+PUMP-GEAR-20,Gear pump 20 L/min 24 V,pumps,735.00,11,21,Orca Pump Co
+PUMP-VAC-12,Vacuum pump 12 m3/h oil free,pumps,980.00,5,21,Orca Pump Co
+ELEC-CB-16,Marine circuit breaker 16 A single pole,electrical,12.40,310,7,Delta Marine Electrics
+ELEC-CB-32,Marine circuit breaker 32 A double pole,electrical,26.80,140,7,Delta Marine Electrics
+ELEC-RELAY-24,24 V DC relay socket assembly,electrical,19.95,220,7,Delta Marine Electrics
+ELEC-LAMP-LED,LED navigation lamp 12/24 V,electrical,54.00,75,7,Delta Marine Electrics
+ELEC-CABLE-2C,2-core marine cable 2.5 mm2 per metre,electrical,3.85,1800,7,Delta Marine Electrics
+HYD-HOSE-2,Hydraulic hose 2 in 2SN per metre,hydraulics,28.60,420,28,Sunbelt Hydraulics
+HYD-PUMP-25,Hydraulic pump 25 cc/rev,hydraulics,845.00,7,28,Sunbelt Hydraulics
+HYD-CYL-80,Hydraulic cylinder 80 mm bore 400 mm stroke,hydraulics,1120.00,4,28,Sunbelt Hydraulics
+HYD-FILTER-10,Hydraulic return filter 10 micron,hydraulics,62.30,55,28,Sunbelt Hydraulics
+FAST-BOLT-M10,Hex bolt M10 x 40 A4-80,fasteners,0.86,2400,5,Keel Fasteners
+FAST-BOLT-M16,Hex bolt M16 x 60 A4-80,fasteners,2.15,950,5,Keel Fasteners
+FAST-NUT-M10,Nyloc nut M10 A4,fasteners,0.54,3000,5,Keel Fasteners
+FAST-WASHER-M16,Flat washer M16 A4,fasteners,0.32,2600,5,Keel Fasteners
+FLT-HYD-10,Hydraulic filter element 10 micron,filters,14.75,360,9,Polaris Filters
+FLT-OIL-30,Oil filter element 30 micron,filters,11.20,480,9,Polaris Filters
+FLT-FUEL-5,Fuel filter element 5 micron,filters,18.90,210,9,Polaris Filters
+FLT-AIR-20,Air filter element 20 micron,filters,9.60,520,9,Polaris Filters
+SEAL-ORING-70,O-ring kit 70 shore A nitrile,seals,24.00,130,12,Bluewater Seals
+SEAL-ORING-VIT,O-ring kit 75 shore A Viton,seals,48.50,64,12,Bluewater Seals
+SEAL-LIP-35,Rotary lip seal 35 mm,seals,16.25,180,12,Bluewater Seals
+SEAL-GASKET-ISO50,Gasket set ISO 50 valve,seals,21.40,88,12,Bluewater Seals
+CPLG-ISO50,Shaft coupling ISO 50 mm,couplings,158.00,26,16,Trident Couplings
+CPLG-ISO80,Shaft coupling ISO 80 mm,couplings,246.00,14,16,Trident Couplings
+CPLG-FLEX-40,Flexible coupling 40 mm,couplings,132.50,33,16,Trident Couplings
+CPLG-SPLINE-60,Spline coupling 60 mm,couplings,312.00,8,16,Trident Couplings

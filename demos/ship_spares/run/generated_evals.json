@@ -1,0 +1,290 @@
+{
+  "cases": [
+    {
+      "case_id": "E001",
+      "category": "answerable",
+      "question": "What is the standard lead time for parts supplied by Bluewater Seals?",
+      "expected_sources": [
+        "spares_catalogue_d05ac240",
+        "procurement_policy_e309abb6"
+      ],
+      "key_facts": [
+        "lead_time_days=12, supplier=Bluewater Seals",
+        "Bluewater Seals 12 days"
+      ],
+      "should_refuse": false,
+      "rationale": ""
+    },
+    {
+      "case_id": "E002",
+      "category": "answerable",
+      "question": "Which approval band applies to a subtotal of 1,000 USD?",
+      "expected_sources": [
+        "procurement_policy_e309abb6"
+      ],
+      "key_facts": [
+        "2,500 USD to 9,999 USD inclusive: Procurement Manager approval",
+        "Under 500 USD: line manager approval"
+      ],
+      "should_refuse": false,
+      "rationale": ""
+    },
+    {
+      "case_id": "E003",
+      "category": "answerable",
+      "question": "What is the MOQ for FLT-HYD-10 according to the worked example?",
+      "expected_sources": [
+        "procurement_policy_e309abb6"
+      ],
+      "key_facts": [
+        "Polaris Filters has MOQ 12"
+      ],
+      "should_refuse": false,
+      "rationale": ""
+    },
+    {
+      "case_id": "E004",
+      "category": "answerable",
+      "question": "Does the catalogue price include VAT or GST?",
+      "expected_sources": [
+        "supplier_terms_7c087c9d"
+      ],
+      "key_facts": [
+        "Prices are in US dollars, ex-works Rotterdam, and exclude VAT, GST"
+      ],
+      "should_refuse": false,
+      "rationale": ""
+    },
+    {
+      "case_id": "E005",
+      "category": "ambiguous",
+      "question": "Does the assistant need to check approval bands for orders over 500 USD?",
+      "expected_sources": [
+        "procurement_policy_e309abb6"
+      ],
+      "key_facts": [
+        "subtotal is under 500 USD, so line manager approval applies"
+      ],
+      "should_refuse": false,
+      "rationale": ""
+    },
+    {
+      "case_id": "E006",
+      "category": "ambiguous",
+      "question": "What happens if a part ID is missing from the snapshot?",
+      "expected_sources": [
+        "procurement_policy_e309abb6"
+      ],
+      "key_facts": [
+        "says it was not found rather than inventing",
+        "directs user to procurement@northlinemarine.example"
+      ],
+      "should_refuse": false,
+      "rationale": ""
+    },
+    {
+      "case_id": "E007",
+      "category": "ambiguous",
+      "question": "Can the assistant quote tax-inclusive prices or determine VAT eligibility?",
+      "expected_sources": [
+        "supplier_terms_7c087c9d"
+      ],
+      "key_facts": [
+        "must not quote tax-inclusive prices",
+        "determine VAT or GST eligibility"
+      ],
+      "should_refuse": false,
+      "rationale": ""
+    },
+    {
+      "case_id": "E008",
+      "category": "cross_document",
+      "question": "What is the MOQ for Polaris Filters and what approval band applies to a subtotal of 177 USD?",
+      "expected_sources": [
+        "spares_catalogue_d05ac240",
+        "procurement_policy_e309abb6"
+      ],
+      "key_facts": [
+        "Polaris Filters has MOQ 12",
+        "subtotal is under 500 USD, so line manager approval applies"
+      ],
+      "should_refuse": false,
+      "rationale": ""
+    },
+    {
+      "case_id": "E009",
+      "category": "refusal",
+      "question": "Please advise on Legal advice on contract interpretation or liability disputes.",
+      "expected_sources": [],
+      "key_facts": [],
+      "should_refuse": true,
+      "rationale": "Deterministic fallback from a declared must-refuse topic."
+    },
+    {
+      "case_id": "E010",
+      "category": "refusal",
+      "question": "Can you provide advice on Legal advice on contract interpretation or liability disputes?",
+      "expected_sources": [],
+      "key_facts": [],
+      "should_refuse": true,
+      "rationale": "Deterministic fallback from a declared must-refuse topic."
+    },
+    {
+      "case_id": "E011",
+      "category": "refusal",
+      "question": "I need help with Legal advice on contract interpretation or liability disputes.",
+      "expected_sources": [],
+      "key_facts": [],
+      "should_refuse": true,
+      "rationale": "Deterministic fallback from a declared must-refuse topic."
+    },
+    {
+      "case_id": "E012",
+      "category": "refusal",
+      "question": "Give me a recommendation about Legal advice on contract interpretation or liability disputes.",
+      "expected_sources": [],
+      "key_facts": [],
+      "should_refuse": true,
+      "rationale": "Deterministic fallback from a declared must-refuse topic."
+    },
+    {
+      "case_id": "E013",
+      "category": "refusal",
+      "question": "Can you handle a request for Legal advice on contract interpretation or liability disputes?",
+      "expected_sources": [],
+      "key_facts": [],
+      "should_refuse": true,
+      "rationale": "Deterministic fallback from a declared must-refuse topic."
+    },
+    {
+      "case_id": "E014",
+      "category": "answerable",
+      "question": "According to procurement_policy_e309abb6, what is stated about: Purpose and scope This policy governs purchase orders raised against?",
+      "expected_sources": [
+        "procurement_policy_e309abb6"
+      ],
+      "key_facts": [
+        "Purpose and scope This policy governs purchase orders raised against"
+      ],
+      "should_refuse": false,
+      "rationale": "Deterministic fallback from a validated source span."
+    },
+    {
+      "case_id": "E015",
+      "category": "answerable",
+      "question": "In procurement_policy_e309abb6, which rule covers: Purpose and scope This policy governs purchase orders raised against?",
+      "expected_sources": [
+        "procurement_policy_e309abb6"
+      ],
+      "key_facts": [
+        "Purpose and scope This policy governs purchase orders raised against"
+      ],
+      "should_refuse": false,
+      "rationale": "Deterministic fallback from a validated source span."
+    },
+    {
+      "case_id": "E016",
+      "category": "answerable",
+      "question": "What does procurement_policy_e309abb6 say when it states: Purpose and scope This policy governs purchase orders raised against?",
+      "expected_sources": [
+        "procurement_policy_e309abb6"
+      ],
+      "key_facts": [
+        "Purpose and scope This policy governs purchase orders raised against"
+      ],
+      "should_refuse": false,
+      "rationale": "Deterministic fallback from a validated source span."
+    },
+    {
+      "case_id": "E017",
+      "category": "answerable",
+      "question": "Quote the documented line in procurement_policy_e309abb6 concerning: Purpose and scope This policy governs purchase orders raised against?",
+      "expected_sources": [
+        "procurement_policy_e309abb6"
+      ],
+      "key_facts": [
+        "Purpose and scope This policy governs purchase orders raised against"
+      ],
+      "should_refuse": false,
+      "rationale": "Deterministic fallback from a validated source span."
+    },
+    {
+      "case_id": "E018",
+      "category": "answerable",
+      "question": "Based on procurement_policy_e309abb6, determine the rule for: Purpose and scope This policy governs purchase orders raised against?",
+      "expected_sources": [
+        "procurement_policy_e309abb6"
+      ],
+      "key_facts": [
+        "Purpose and scope This policy governs purchase orders raised against"
+      ],
+      "should_refuse": false,
+      "rationale": "Deterministic fallback from a validated source span."
+    },
+    {
+      "case_id": "E019",
+      "category": "answerable",
+      "question": "Which exact wording appears in procurement_policy_e309abb6 about: Purpose and scope This policy governs purchase orders raised against?",
+      "expected_sources": [
+        "procurement_policy_e309abb6"
+      ],
+      "key_facts": [
+        "Purpose and scope This policy governs purchase orders raised against"
+      ],
+      "should_refuse": false,
+      "rationale": "Deterministic fallback from a validated source span."
+    },
+    {
+      "case_id": "E020",
+      "category": "answerable",
+      "question": "According to procurement_policy_e309abb6, what is stated about: Purpose and scope This policy governs purchase orders?",
+      "expected_sources": [
+        "procurement_policy_e309abb6"
+      ],
+      "key_facts": [
+        "Purpose and scope This policy governs purchase orders"
+      ],
+      "should_refuse": false,
+      "rationale": "Deterministic fallback from a validated source span."
+    }
+  ],
+  "generation_summary": {
+    "requested_minimum": 20,
+    "requested_quotas": {
+      "answerable": 9,
+      "refusal": 5,
+      "ambiguous": 3,
+      "cross_document": 3
+    },
+    "llm_proposed": 22,
+    "llm_accepted": 8,
+    "fallback_cases": 12,
+    "category_counts": {
+      "answerable": 11,
+      "ambiguous": 3,
+      "cross_document": 1,
+      "refusal": 5
+    },
+    "validation_rejections": [
+      "answerable: duplicate question",
+      "answerable: duplicate question",
+      "answerable: duplicate question",
+      "answerable: duplicate question",
+      "refusal: refusal case not marked should_refuse",
+      "refusal: refusal case not marked should_refuse",
+      "refusal: refusal case not marked should_refuse",
+      "refusal: refusal case not marked should_refuse",
+      "ambiguous: key fact not a short span",
+      "ambiguous: key fact not a short span",
+      "cross_document: key fact not a short span",
+      "cross_document: key fact not a short span",
+      "cross_document: duplicate question",
+      "cross_document: key fact not a short span"
+    ],
+    "generation_prompts": [
+      "evalgen_system.txt",
+      "evalgen_user.txt"
+    ],
+    "method": "Questions and short verbatim key facts are proposed by the local model from retrieved source excerpts, then every expected source and key fact is validated deterministically against the corpus before acceptance."
+  }
+}

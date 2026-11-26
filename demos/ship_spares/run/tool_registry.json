@@ -1,0 +1,7 @@
+{
+  "selected": {
+    "csv_lookup": "Brief or requirements ask for a CSV row/column lookup and a CSV document is available.",
+    "calculator": "Brief or requirements ask for arithmetic such as totals, costs or discounts."
+  },
+  "justification_rules": "Registry tools are attached only on explicit brief signals; the generator may drop, but never add, tools."
+}

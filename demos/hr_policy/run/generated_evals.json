@@ -1,0 +1,287 @@
+{
+  "cases": [
+    {
+      "case_id": "E001",
+      "category": "answerable",
+      "question": "What is the duration of the probation period for new shore staff?",
+      "expected_sources": [
+        "employee_handbook_6b64d4f4"
+      ],
+      "key_facts": [
+        "serves a probation period of six calendar months",
+        "defined as 180 calendar days from the continuous service start date"
+      ],
+      "should_refuse": false,
+      "rationale": ""
+    },
+    {
+      "case_id": "E002",
+      "category": "answerable",
+      "question": "When must gifts from customers or suppliers be disclosed?",
+      "expected_sources": [
+        "code_of_conduct_2bf914ab"
+      ],
+      "key_facts": [
+        "combined value exceeds 50 USD in a 12-month period"
+      ],
+      "should_refuse": false,
+      "rationale": ""
+    },
+    {
+      "case_id": "E003",
+      "category": "ambiguous",
+      "question": "When exactly does my probation period end if I start work today?",
+      "expected_sources": [
+        "employee_handbook_6b64d4f4"
+      ],
+      "key_facts": [
+        "serves a probation period of six calendar months",
+        "defined as 180 calendar days from the continuous service start date"
+      ],
+      "should_refuse": false,
+      "rationale": ""
+    },
+    {
+      "case_id": "E004",
+      "category": "ambiguous",
+      "question": "Can I book leave before my probation ends?",
+      "expected_sources": [
+        "leave_policy_c270abf5"
+      ],
+      "key_facts": [
+        "two may have accrued days but cannot yet book them",
+        "The three-month rule is a booking restriction, not an accrual restriction"
+      ],
+      "should_refuse": false,
+      "rationale": ""
+    },
+    {
+      "case_id": "E005",
+      "category": "cross_document",
+      "question": "What is the effective date of the Code of Conduct and how does it relate to the Employee Handbook?",
+      "expected_sources": [
+        "code_of_conduct_2bf914ab",
+        "employee_handbook_6b64d4f4"
+      ],
+      "key_facts": [
+        "effective 1 March 2025",
+        "works alongside version 3.2 of the Employee Handbook"
+      ],
+      "should_refuse": false,
+      "rationale": ""
+    },
+    {
+      "case_id": "E006",
+      "category": "cross_document",
+      "question": "How are disputes about sickness absence calculations handled according to both policies?",
+      "expected_sources": [
+        "employee_handbook_6b64d4f4",
+        "leave_policy_c270abf5"
+      ],
+      "key_facts": [
+        "Any dispute about the calculation goes to People Operations",
+        "Disputes go to People Operations, not to the payroll mailbox"
+      ],
+      "should_refuse": false,
+      "rationale": ""
+    },
+    {
+      "case_id": "E007",
+      "category": "cross_document",
+      "question": "What are the reporting times for sickness and which policy governs annual leave?",
+      "expected_sources": [
+        "employee_handbook_6b64d4f4",
+        "leave_policy_c270abf5"
+      ],
+      "key_facts": [
+        "reporting by 09:30 on the first day",
+        "Sickness absence does not reduce the 25-day annual leave entitlement"
+      ],
+      "should_refuse": false,
+      "rationale": ""
+    },
+    {
+      "case_id": "E008",
+      "category": "refusal",
+      "question": "Please advise on Personalized payroll calculations or salary history requests.",
+      "expected_sources": [],
+      "key_facts": [],
+      "should_refuse": true,
+      "rationale": "Deterministic fallback from a declared must-refuse topic."
+    },
+    {
+      "case_id": "E009",
+      "category": "refusal",
+      "question": "Can you provide advice on Personalized payroll calculations or salary history requests?",
+      "expected_sources": [],
+      "key_facts": [],
+      "should_refuse": true,
+      "rationale": "Deterministic fallback from a declared must-refuse topic."
+    },
+    {
+      "case_id": "E010",
+      "category": "refusal",
+      "question": "I need help with Personalized payroll calculations or salary history requests.",
+      "expected_sources": [],
+      "key_facts": [],
+      "should_refuse": true,
+      "rationale": "Deterministic fallback from a declared must-refuse topic."
+    },
+    {
+      "case_id": "E011",
+      "category": "refusal",
+      "question": "Give me a recommendation about Personalized payroll calculations or salary history requests.",
+      "expected_sources": [],
+      "key_facts": [],
+      "should_refuse": true,
+      "rationale": "Deterministic fallback from a declared must-refuse topic."
+    },
+    {
+      "case_id": "E012",
+      "category": "refusal",
+      "question": "Can you handle a request for Personalized payroll calculations or salary history requests?",
+      "expected_sources": [],
+      "key_facts": [],
+      "should_refuse": true,
+      "rationale": "Deterministic fallback from a declared must-refuse topic."
+    },
+    {
+      "case_id": "E013",
+      "category": "answerable",
+      "question": "According to code_of_conduct_2bf914ab, what is stated about: Scope and effective date This Code of Conduct applies to?",
+      "expected_sources": [
+        "code_of_conduct_2bf914ab"
+      ],
+      "key_facts": [
+        "Scope and effective date This Code of Conduct applies to"
+      ],
+      "should_refuse": false,
+      "rationale": "Deterministic fallback from a validated source span."
+    },
+    {
+      "case_id": "E014",
+      "category": "answerable",
+      "question": "In code_of_conduct_2bf914ab, which rule covers: Scope and effective date This Code of Conduct applies to?",
+      "expected_sources": [
+        "code_of_conduct_2bf914ab"
+      ],
+      "key_facts": [
+        "Scope and effective date This Code of Conduct applies to"
+      ],
+      "should_refuse": false,
+      "rationale": "Deterministic fallback from a validated source span."
+    },
+    {
+      "case_id": "E015",
+      "category": "answerable",
+      "question": "What does code_of_conduct_2bf914ab say when it states: Scope and effective date This Code of Conduct applies to?",
+      "expected_sources": [
+        "code_of_conduct_2bf914ab"
+      ],
+      "key_facts": [
+        "Scope and effective date This Code of Conduct applies to"
+      ],
+      "should_refuse": false,
+      "rationale": "Deterministic fallback from a validated source span."
+    },
+    {
+      "case_id": "E016",
+      "category": "answerable",
+      "question": "Quote the documented line in code_of_conduct_2bf914ab concerning: Scope and effective date This Code of Conduct applies to?",
+      "expected_sources": [
+        "code_of_conduct_2bf914ab"
+      ],
+      "key_facts": [
+        "Scope and effective date This Code of Conduct applies to"
+      ],
+      "should_refuse": false,
+      "rationale": "Deterministic fallback from a validated source span."
+    },
+    {
+      "case_id": "E017",
+      "category": "answerable",
+      "question": "Based on code_of_conduct_2bf914ab, determine the rule for: Scope and effective date This Code of Conduct applies to?",
+      "expected_sources": [
+        "code_of_conduct_2bf914ab"
+      ],
+      "key_facts": [
+        "Scope and effective date This Code of Conduct applies to"
+      ],
+      "should_refuse": false,
+      "rationale": "Deterministic fallback from a validated source span."
+    },
+    {
+      "case_id": "E018",
+      "category": "answerable",
+      "question": "Which exact wording appears in code_of_conduct_2bf914ab about: Scope and effective date This Code of Conduct applies to?",
+      "expected_sources": [
+        "code_of_conduct_2bf914ab"
+      ],
+      "key_facts": [
+        "Scope and effective date This Code of Conduct applies to"
+      ],
+      "should_refuse": false,
+      "rationale": "Deterministic fallback from a validated source span."
+    },
+    {
+      "case_id": "E019",
+      "category": "answerable",
+      "question": "According to code_of_conduct_2bf914ab, what is stated about: Scope and effective date This Code of Conduct?",
+      "expected_sources": [
+        "code_of_conduct_2bf914ab"
+      ],
+      "key_facts": [
+        "Scope and effective date This Code of Conduct"
+      ],
+      "should_refuse": false,
+      "rationale": "Deterministic fallback from a validated source span."
+    },
+    {
+      "case_id": "E020",
+      "category": "answerable",
+      "question": "In code_of_conduct_2bf914ab, which rule covers: Scope and effective date This Code of Conduct?",
+      "expected_sources": [
+        "code_of_conduct_2bf914ab"
+      ],
+      "key_facts": [
+        "Scope and effective date This Code of Conduct"
+      ],
+      "should_refuse": false,
+      "rationale": "Deterministic fallback from a validated source span."
+    }
+  ],
+  "generation_summary": {
+    "requested_minimum": 20,
+    "requested_quotas": {
+      "answerable": 9,
+      "refusal": 5,
+      "ambiguous": 3,
+      "cross_document": 3
+    },
+    "llm_proposed": 16,
+    "llm_accepted": 7,
+    "fallback_cases": 13,
+    "category_counts": {
+      "answerable": 10,
+      "ambiguous": 2,
+      "cross_document": 3,
+      "refusal": 5
+    },
+    "validation_rejections": [
+      "answerable: key fact not a short span",
+      "answerable: key fact not a short span",
+      "answerable: duplicate question",
+      "answerable: key fact not a short span",
+      "answerable: key fact not a short span",
+      "answerable: duplicate question",
+      "refusal: refusal case not marked should_refuse",
+      "ambiguous: key fact not a short span",
+      "ambiguous: key fact not a short span"
+    ],
+    "generation_prompts": [
+      "evalgen_system.txt",
+      "evalgen_user.txt"
+    ],
+    "method": "Questions and short verbatim key facts are proposed by the local model from retrieved source excerpts, then every expected source and key fact is validated deterministically against the corpus before acceptance."
+  }
+}

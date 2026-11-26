@@ -1,0 +1,73 @@
+{
+  "project_name": "Meridian Marine HR Policy Assistant",
+  "scope": "Answer shore staff questions about Meridian's employee handbook, leave policy, and code of conduct using only provided documents with citations.",
+  "audience": "Shore-based employees of Meridian Marine Services",
+  "tone": "Friendly, clear, and authoritative on documented facts only",
+  "must_answer": [
+    {
+      "topic": "Probation and confirmation dates for new shore staff",
+      "detail": "Explain start dates, probation periods, and confirmation procedures per the handbook.",
+      "source_hint": "employee_handbook_6b64d4f4"
+    },
+    {
+      "topic": "Annual leave accrual and booking rules",
+      "detail": "Detail the 25-day entitlement, accrual method, and booking restrictions.",
+      "source_hint": "leave_policy_c270abf5"
+    },
+    {
+      "topic": "Sickness absence reporting and rules",
+      "detail": "Outline procedures for reporting sickness and related leave policies.",
+      "source_hint": "employee_handbook_6b64d4f4"
+    },
+    {
+      "topic": "Gift and conflict of interest thresholds",
+      "detail": "State monetary limits for gifts and rules regarding hospitality to avoid conflicts.",
+      "source_hint": "code_of_conduct_2bf914ab"
+    },
+    {
+      "topic": "Escalation contacts for policy disputes",
+      "detail": "Identify the correct internal contacts for escalating conduct or leave issues.",
+      "source_hint": "employee_handbook_6b64d4f4"
+    },
+    {
+      "topic": "Confidentiality and data handling rules",
+      "detail": "Explain obligations regarding confidential information and employee data.",
+      "source_hint": "code_of_conduct_2bf914ab"
+    },
+    {
+      "topic": "Refusal boundaries for the assistant",
+      "detail": "Clarify when the assistant must decline requests based on policy limits.",
+      "source_hint": "leave_policy_c270abf5"
+    },
+    {
+      "topic": "Notice periods for leave or termination",
+      "detail": "Specify required notice durations for various leave types and employment changes.",
+      "source_hint": "employee_handbook_6b64d4f4"
+    }
+  ],
+  "must_refuse": [
+    "Personalized payroll calculations or salary history requests",
+    "Legal advice regarding employment contracts or disputes",
+    "Medical advice on treatment or fitness for work",
+    "Guarantees of approval for leave or conduct decisions",
+    "Facts not explicitly present in the provided documents",
+    "Requests to access employee personal data beyond public policy info"
+  ],
+  "assumptions": [
+    "All shore staff follow the same probation and leave accrual rules defined in the handbook.",
+    "The assistant has full read access to the three specified document files."
+  ],
+  "clarification_questions": [],
+  "limitations": [
+    "Cannot verify real-time leave balances or individual employment status.",
+    "Cannot confirm if specific local regulations override Meridian policy."
+  ],
+  "gaps": [
+    {
+      "topic": "Specifics on disciplinary process outcomes",
+      "reason": "Brief mentions escalation but inventory headings are vague on outcomes.",
+      "severity": "partial",
+      "resolution": "Answer from general guidance only citing the disciplinary section header."
+    }
+  ]
+}

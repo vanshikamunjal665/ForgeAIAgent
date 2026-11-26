@@ -1,0 +1,52 @@
+{
+  "backend": "Ollama",
+  "model": "qwen3.5:4b",
+  "base_url": "http://localhost:11434",
+  "max_iterations": 3,
+  "min_evals": 20,
+  "target_score": 0.85,
+  "max_questions": 5,
+  "chunk_chars": 1100,
+  "chunk_overlap": 150,
+  "top_k": 5,
+  "retrieval_threshold": 0.03,
+  "judge_weight": 0.35,
+  "mutable_at_runtime": false,
+  "config_source": ".env / environment variables",
+  "tools": [
+    {
+      "name": "csv_lookup",
+      "description": "Query rows in a CSV document supplied with the brief by matching a value inside a named column (case-insensitive substring).",
+      "when_to_use": "The brief asks for a lookup, rows/columns, a catalogue, part number, inventory, stock or a supplier list, and a CSV document is available.",
+      "parameters": {
+        "doc_id": "Identifier of the supplied CSV document.",
+        "column": "Name of the CSV column to search.",
+        "value": "Case-insensitive substring to match in that column.",
+        "limit": "Maximum rows to return (default 5, at most 20)."
+      }
+    },
+    {
+      "name": "calculator",
+      "description": "Safely evaluate arithmetic with numbers, + - * / ** %, parentheses and simple signs; names, calls and attributes are rejected.",
+      "when_to_use": "The brief asks to calculate, compute or total costs, discounts or quantities.",
+      "parameters": {
+        "expr": "Arithmetic expression, e.g. '2*(3+4)' or '12.5*3'."
+      }
+    },
+    {
+      "name": "current_date",
+      "description": "Return the current local date/time as ISO text plus the weekday name.",
+      "when_to_use": "The brief asks for today's date, the current date/day, or an as-of-now timestamp.",
+      "parameters": {}
+    },
+    {
+      "name": "http_get",
+      "description": "Fetch current temperature and wind speed from the keyless public open-meteo forecast API; the endpoint is fixed in code.",
+      "when_to_use": "The brief asks for weather, a forecast, temperature or other live external data.",
+      "parameters": {
+        "latitude": "Latitude in degrees, from -90 to 90.",
+        "longitude": "Longitude in degrees, from -180 to 180."
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "path": "input/brief.json",
+  "size": 678,
+  "truncated": false,
+  "content": "{\n  \"brief\": \"Build a friendly HR policy assistant for shore-based staff at Meridian Marine Services. It should answer questions about the employee handbook, annual leave and sickness rules, and the code of conduct using only the supplied internal documents, with clear citations to the source file and section. It should explain probation and confirmation dates, leave accrual, notice periods, gift and conflict thresholds, and escalation contacts, and it must politely decline requests for personalised payroll, legal or medical advice, guarantees about approvals, or facts not present in the documents.\",\n  \"interactive\": false,\n  \"answers\": {},\n  \"project_name\": null\n}"
+}

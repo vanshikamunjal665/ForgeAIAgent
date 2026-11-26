@@ -1,0 +1,6 @@
+{
+  "available": false,
+  "model": "qwen3.5:4b",
+  "detail": "Static Space: live Ollama is not hosted here. Run the FastAPI + Ollama stack locally to enable factory and chat.",
+  "models": []
+}

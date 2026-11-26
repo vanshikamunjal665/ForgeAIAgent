@@ -1,0 +1,81 @@
+{
+  "status": "SUPPORTED",
+  "evidence_matrix": [
+    {
+      "topic": "Part ID lookup and description retrieval",
+      "supported": true,
+      "best_chunk_id": "supplier_terms_7c087c9d#c001",
+      "best_doc_id": "supplier_terms_7c087c9d",
+      "score": 0.1728,
+      "excerpt": "copy is in the internal Procurement Wiki. Commercial questions go to suppliers@northlinemarine.example.\n\n## 2. How to read the catalogue\n\nEach CSV row has seven fields: `part_id`, `description`, `category`, `unit_price_usd`, `stock_units`, `lead_time_days` and `supplier`. Prices are in US dollars, ex-works Rotterdam, and exclude VAT, GST, customs duty, freight and insurance. `stock_units` is the count at the snapshot ...[clipped 514 chars]",
+      "note": "deterministic evidence"
+    },
+    {
+      "topic": "Current stock levels per part",
+      "supported": true,
+      "best_chunk_id": "procurement_policy_e309abb6#c006",
+      "best_doc_id": "procurement_policy_e309abb6",
+      "score": 0.185,
+      "excerpt": "landed cost. A user asking for a landed cost is told to contact procurement and the finance desk.\n\n## 8. Refusal boundaries and out-of-scope requests\n\nThe assistant answers only from the three supplied files. It must decline requests for legal advice, contract interpretation, customs classification, live prices, live stock, guaranteed delivery dates, supplier negotiation, HR or payroll questions, medical advice, and  ...[clipped 252 chars]",
+      "note": "deterministic evidence"
+    },
+    {
+      "topic": "Standard lead times for parts",
+      "supported": true,
+      "best_chunk_id": "procurement_policy_e309abb6#c004",
+      "best_doc_id": "procurement_policy_e309abb6",
+      "score": 0.2159,
+      "excerpt": "the 2,500 USD Procurement Manager band, so both the Steel Broker desk and a Procurement Officer would be required.\n\n## 6. Lead-time and urgency rules\n\nStandard lead times are in the catalogue and restated in `supplier_terms.md`: Keel Fasteners 5 days, Delta Marine Electrics 7 days, Polaris Filters 9 days, Atlas Bearings 10 days, Bluewater Seals 12 days, Baltic Valve Works 14 days, Trident Couplings 16 days, Orca Pump ...[clipped 270 chars]",
+      "note": "deterministic evidence"
+    },
+    {
+      "topic": "Minimum order quantities (MOQ)",
+      "supported": true,
+      "best_chunk_id": "procurement_policy_e309abb6#c002",
+      "best_doc_id": "procurement_policy_e309abb6",
+      "score": 0.3459,
+      "excerpt": "Procurement Wiki. The assistant may state which approval band applies to a stated subtotal but may not grant approval.\n\n## 4. MOQ and stock checks\n\nEvery line must meet the supplier minimum order quantity, or MOQ, in `supplier_terms.md`. MOQ is measured in the same unit as `stock_units`; for cable and hose lines priced per metre, one unit is one metre. If the requested quantity is below MOQ, the assistant must say so ...[clipped 425 chars]",
+      "note": "deterministic evidence"
+    },
+    {
+      "topic": "Supplier payment terms and conditions",
+      "supported": true,
+      "best_chunk_id": "supplier_terms_7c087c9d#c003",
+      "best_doc_id": "supplier_terms_7c087c9d",
+      "score": 0.4611,
+      "excerpt": "Net 30 | 6 units | 12 months | 12 days | Approved |\n| Trident Couplings | Net 30 | 2 units | 12 months | 16 days | Restricted |\n\n## 4. Payment terms\n\nNet 30 means payment is due 30 calendar days after the invoice date. Net 45 means 45 calendar days, and Net 60 means 60 calendar days. Early-payment discounts are not offered by any supplier in this document. Invoices must quote the purchase order number. A supplier may ...[clipped 251 chars]",
+      "note": "deterministic evidence"
+    },
+    {
+      "topic": "Warranty coverage details",
+      "supported": true,
+      "best_chunk_id": "supplier_terms_7c087c9d#c004",
+      "best_doc_id": "supplier_terms_7c087c9d",
+      "score": 0.272,
+      "excerpt": "and Baltic Valve Works are both Net 45. Sunbelt Hydraulics is the only Net 60 supplier. All other listed suppliers are Net 30.\n\n## 5. Warranty terms\n\nWarranty runs from the invoice date. The longest standard warranty is 24 months from Orca Pump Co. Baltic Valve Works and Atlas Bearings each offer 18 months. One-year, or 12-month, warranties apply to Halyard Precision, Delta Marine Electrics, Sunbelt Hydraulics, Bluew ...[clipped 378 chars]",
+      "note": "deterministic evidence"
+    },
+    {
+      "topic": "Approval thresholds for orders",
+      "supported": true,
+      "best_chunk_id": "procurement_policy_e309abb6#c001",
+      "best_doc_id": "procurement_policy_e309abb6",
+      "score": 0.3712,
+      "excerpt": "always label the result as based on the 15 January 2026 snapshot. It must never describe a price or stock figure as live.\n\n## 3. Approval thresholds\n\nApproval is based on the order subtotal before tax, duty and freight, using the catalogue unit price multiplied by the requested quantity.\n\n- Under 500 USD: line manager approval.\n- 500 USD to 2,499 USD inclusive: Procurement Officer approval.\n- 2,500 USD to 9,999 USD i ...[clipped 432 chars]",
+      "note": "deterministic evidence"
+    },
+    {
+      "topic": "Tax, duty, and landed cost calculations",
+      "supported": true,
+      "best_chunk_id": "procurement_policy_e309abb6#c005",
+      "best_doc_id": "procurement_policy_e309abb6",
+      "score": 0.4148,
+      "excerpt": "The assistant may not promise a delivery date. A request for an expedited supplier must be referred to procurement.\n\n## 7. Tax, duty and landed cost\n\nCatalogue prices exclude VAT, GST, customs duty, freight and insurance. For a Singapore destination, the policy records a 9% GST rate that may apply unless a valid exemption certificate is on file. For EU destinations, VAT rates vary by member state and are not stored i ...[clipped 384 chars]",
+      "note": "deterministic evidence"
+    }
+  ],
+  "unsupported_topics": [],
+  "notes": [
+    "8/8 required topics have document evidence."
+  ]
+}

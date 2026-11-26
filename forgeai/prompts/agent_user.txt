@@ -1,0 +1,18 @@
+BRIEF: $brief
+
+REQUIREMENTS (JSON):
+$requirements
+
+GROUNDABILITY STATUS: $ground_status
+UNSUPPORTED TOPICS: $unsupported
+
+DOCUMENT INVENTORY (doc_id | filename | kind):
+$inventory
+
+TOOL REGISTRY (name: when_to_use):
+$tools
+
+RETRIEVAL DEFAULTS: top_k=$top_k threshold=$threshold chunk_chars=$chunk_chars overlap=$overlap
+REQUIRED REFUSAL PHRASE: $refusal_phrase
+
+Generate the agent blueprint JSON.

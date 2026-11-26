@@ -1,0 +1,156 @@
+[
+  {
+    "doc_id": "procurement_policy_e309abb6",
+    "chunk_id": "procurement_policy_e309abb6#c000",
+    "text": "# Northline Marine Supply - Procurement Policy\n\n## 1. Purpose and scope\n\nThis policy governs purchase orders raised against the Northline Marine Supply spares catalogue. Northline Marine Supply is a fictional company used for this demo. The policy is version 3.0, effective 15 January 2026, replacing version 2.3 of 1 September 2025. It applies to the 40 catalogue lines in `spares_catalogue.csv` and to the ten suppliers listed in `supplier_terms.md`. The catalogue snapshot was taken at 08:00 UTC on 15 January 2026. Purchase order questions go to procurement@northlinemarine.example.\n\n## 2. Data status\n\nCatalogue prices are in US dollars, ex-works Rotterdam. Catalogue stock is a snapshot count, not a live reservation. Lead time is in calendar days from supplier acknowledgment to arrival at the Rotterdam warehouse and excludes customs clearance. The assistant may calculate an order total from catalogue prices, but it must always label the result as based on the 15 January 2026 snapshot. It must never describe a price or stock figure as live.\n\n## 3. Approval thresholds",
+    "section": "Northline Marine Supply - Procurement Policy",
+    "index": 0
+  },
+  {
+    "doc_id": "procurement_policy_e309abb6",
+    "chunk_id": "procurement_policy_e309abb6#c001",
+    "text": "always label the result as based on the 15 January 2026 snapshot. It must never describe a price or stock figure as live.\n\n## 3. Approval thresholds\n\nApproval is based on the order subtotal before tax, duty and freight, using the catalogue unit price multiplied by the requested quantity.\n\n- Under 500 USD: line manager approval.\n- 500 USD to 2,499 USD inclusive: Procurement Officer approval.\n- 2,500 USD to 9,999 USD inclusive: Procurement Manager approval.\n- 10,000 USD or more: Chief Financial Officer approval.\n\nThresholds apply to the whole purchase order, not to each line separately. Splitting an order into smaller purchase orders to avoid a threshold is prohibited. Approvals are recorded in the Procurement Wiki. The assistant may state which approval band applies to a stated subtotal but may not grant approval.\n\n## 4. MOQ and stock checks",
+    "section": "3. Approval thresholds",
+    "index": 1
+  },
+  {
+    "doc_id": "procurement_policy_e309abb6",
+    "chunk_id": "procurement_policy_e309abb6#c002",
+    "text": "Procurement Wiki. The assistant may state which approval band applies to a stated subtotal but may not grant approval.\n\n## 4. MOQ and stock checks\n\nEvery line must meet the supplier minimum order quantity, or MOQ, in `supplier_terms.md`. MOQ is measured in the same unit as `stock_units`; for cable and hose lines priced per metre, one unit is one metre. If the requested quantity is below MOQ, the assistant must say so and quote the MOQ. If the requested quantity exceeds snapshot stock, the assistant must say that the excess would need to be ordered and must not imply that stock is reserved.\n\nWorked example one: 12 units of FLT-HYD-10 at 14.75 USD each gives a subtotal of 177.00 USD. Polaris Filters has MOQ 12, payment terms Net 30, warranty 6 months and lead time 9 days. The subtotal is under 500 USD, so line manager approval applies.",
+    "section": "4. MOQ and stock checks",
+    "index": 2
+  },
+  {
+    "doc_id": "procurement_policy_e309abb6",
+    "chunk_id": "procurement_policy_e309abb6#c003",
+    "text": "Filters has MOQ 12, payment terms Net 30, warranty 6 months and lead time 9 days. The subtotal is under 500 USD, so line manager approval applies.\n\nWorked example two: 4 units of PUMP-CENT-15 at 1,240.00 USD each gives a subtotal of 4,960.00 USD. Orca Pump Co has MOQ 1, payment terms Net 30, warranty 24 months and lead time 21 days. The subtotal falls in the 2,500 to 9,999 USD band, so Procurement Manager approval applies.\n\n## 5. Restricted supplier rule\n\nTrident Couplings is the only restricted supplier. Its purchase orders above 2,000 USD require written Steel Broker desk approval in addition to the normal threshold. Orders of 2,000 USD or less follow the standard bands. For example, 2 units of CPLG-SPLINE-60 at 312.00 USD gives 624.00 USD, which is below the restricted cap and in the Procurement Officer band. Eight units would give 2,496.00 USD, which is above the restricted cap but still below the 2,500 USD Procurement Manager band, so both the Steel Broker desk and a Procurement Officer would be required.\n\n## 6. Lead-time and urgency rules",
+    "section": "4. MOQ and stock checks",
+    "index": 3
+  },
+  {
+    "doc_id": "procurement_policy_e309abb6",
+    "chunk_id": "procurement_policy_e309abb6#c004",
+    "text": "the 2,500 USD Procurement Manager band, so both the Steel Broker desk and a Procurement Officer would be required.\n\n## 6. Lead-time and urgency rules\n\nStandard lead times are in the catalogue and restated in `supplier_terms.md`: Keel Fasteners 5 days, Delta Marine Electrics 7 days, Polaris Filters 9 days, Atlas Bearings 10 days, Bluewater Seals 12 days, Baltic Valve Works 14 days, Trident Couplings 16 days, Orca Pump Co 21 days and Sunbelt Hydraulics 28 days. Urgency affects freight choice only; it never changes the supplier lead time. The assistant may not promise a delivery date. A request for an expedited supplier must be referred to procurement.\n\n## 7. Tax, duty and landed cost",
+    "section": "6. Lead-time and urgency rules",
+    "index": 4
+  },
+  {
+    "doc_id": "procurement_policy_e309abb6",
+    "chunk_id": "procurement_policy_e309abb6#c005",
+    "text": "The assistant may not promise a delivery date. A request for an expedited supplier must be referred to procurement.\n\n## 7. Tax, duty and landed cost\n\nCatalogue prices exclude VAT, GST, customs duty, freight and insurance. For a Singapore destination, the policy records a 9% GST rate that may apply unless a valid exemption certificate is on file. For EU destinations, VAT rates vary by member state and are not stored in these documents. Customs duty depends on classification and origin, neither of which is in the catalogue. The assistant may list the exclusions but must not calculate a tax amount, classify a part, determine origin, or state a final landed cost. A user asking for a landed cost is told to contact procurement and the finance desk.\n\n## 8. Refusal boundaries and out-of-scope requests",
+    "section": "7. Tax, duty and landed cost",
+    "index": 5
+  },
+  {
+    "doc_id": "procurement_policy_e309abb6",
+    "chunk_id": "procurement_policy_e309abb6#c006",
+    "text": "landed cost. A user asking for a landed cost is told to contact procurement and the finance desk.\n\n## 8. Refusal boundaries and out-of-scope requests\n\nThe assistant answers only from the three supplied files. It must decline requests for legal advice, contract interpretation, customs classification, live prices, live stock, guaranteed delivery dates, supplier negotiation, HR or payroll questions, medical advice, and supplier pricing not in the catalogue. If a part ID is absent from the snapshot, the assistant says it was not found rather than inventing a substitute. Where a document is silent, it says so and directs the user to procurement@northlinemarine.example.",
+    "section": "8. Refusal boundaries and out-of-scope requests",
+    "index": 6
+  },
+  {
+    "doc_id": "spares_catalogue_d05ac240",
+    "chunk_id": "spares_catalogue_d05ac240#c000",
+    "text": "Columns: part_id, description, category, unit_price_usd, stock_units, lead_time_days, supplier\nRow 1: part_id=BRG-6204, description=Deep groove ball bearing 6204-2RS, category=bearings, unit_price_usd=18.50, stock_units=240, lead_time_days=10, supplier=Atlas Bearings\nRow 2: part_id=BRG-6205, description=Deep groove ball bearing 6205-2RS, category=bearings, unit_price_usd=22.75, stock_units=180, lead_time_days=10, supplier=Atlas Bearings\nRow 3: part_id=BRG-6306, description=Deep groove ball bearing 6306-ZZ, category=bearings, unit_price_usd=34.00, stock_units=96, lead_time_days=10, supplier=Atlas Bearings\nRow 4: part_id=BRG-7210, description=Angular contact bearing 7210 BEP, category=bearings, unit_price_usd=68.40, stock_units=48, lead_time_days=10, supplier=Atlas Bearings\nRow 5: part_id=BRG-TAPER-30205, description=Tapered roller bearing 30205, category=bearings, unit_price_usd=41.20, stock_units=60, lead_time_days=10, supplier=Atlas Bearings\nRow 6: part_id=VALV-ISO50, description=ISO 50 mm ball valve FNPT 316 body, category=valves, unit_price_usd=126.00, stock_units=42,",
+    "section": "",
+    "index": 0
+  },
+  {
+    "doc_id": "spares_catalogue_d05ac240",
+    "chunk_id": "spares_catalogue_d05ac240#c001",
+    "text": "Bearings\nRow 6: part_id=VALV-ISO50, description=ISO 50 mm ball valve FNPT 316 body, category=valves, unit_price_usd=126.00, stock_units=42, lead_time_days=14, supplier=Baltic Valve Works\nRow 7: part_id=VALV-ISO80, description=ISO 80 mm ball valve FNPT 316 body, category=valves, unit_price_usd=214.50, stock_units=18, lead_time_days=14, supplier=Baltic Valve Works\nRow 8: part_id=VALV-GATE-100, description=DN100 gate valve cast steel, category=valves, unit_price_usd=388.00, stock_units=9, lead_time_days=14, supplier=Baltic Valve Works\nRow 9: part_id=VALV-CHECK-50, description=DN50 swing check valve, category=valves, unit_price_usd=96.75, stock_units=65, lead_time_days=14, supplier=Baltic Valve Works\nRow 10: part_id=VALV-BUTTER-150, description=DN150 butterfly valve EPDM seat, category=valves, unit_price_usd=272.25, stock_units=12, lead_time_days=14, supplier=Baltic Valve Works\nRow 11: part_id=PUMP-CENT-15, description=Centrifugal pump 15 m3/h 230 V, category=pumps, unit_price_usd=1240.00, stock_units=6, lead_time_days=21, supplier=Orca Pump Co\nRow 12: part_id=PUMP-CENT-30,",
+    "section": "",
+    "index": 1
+  },
+  {
+    "doc_id": "spares_catalogue_d05ac240",
+    "chunk_id": "spares_catalogue_d05ac240#c002",
+    "text": "pump 15 m3/h 230 V, category=pumps, unit_price_usd=1240.00, stock_units=6, lead_time_days=21, supplier=Orca Pump Co\nRow 12: part_id=PUMP-CENT-30, description=Centrifugal pump 30 m3/h 400 V, category=pumps, unit_price_usd=1885.00, stock_units=3, lead_time_days=21, supplier=Orca Pump Co\nRow 13: part_id=PUMP-DIA-8, description=Diaphragm pump 8 L/min air driven, category=pumps, unit_price_usd=465.50, stock_units=22, lead_time_days=21, supplier=Orca Pump Co\nRow 14: part_id=PUMP-GEAR-20, description=Gear pump 20 L/min 24 V, category=pumps, unit_price_usd=735.00, stock_units=11, lead_time_days=21, supplier=Orca Pump Co\nRow 15: part_id=PUMP-VAC-12, description=Vacuum pump 12 m3/h oil free, category=pumps, unit_price_usd=980.00, stock_units=5, lead_time_days=21, supplier=Orca Pump Co\nRow 16: part_id=ELEC-CB-16, description=Marine circuit breaker 16 A single pole, category=electrical, unit_price_usd=12.40, stock_units=310, lead_time_days=7, supplier=Delta Marine Electrics\nRow 17: part_id=ELEC-CB-32, description=Marine circuit breaker 32 A double pole, category=electrical, unit_price_usd=26.80,",
+    "section": "",
+    "index": 2
+  },
+  {
+    "doc_id": "spares_catalogue_d05ac240",
+    "chunk_id": "spares_catalogue_d05ac240#c003",
+    "text": "Marine Electrics\nRow 17: part_id=ELEC-CB-32, description=Marine circuit breaker 32 A double pole, category=electrical, unit_price_usd=26.80, stock_units=140, lead_time_days=7, supplier=Delta Marine Electrics\nRow 18: part_id=ELEC-RELAY-24, description=24 V DC relay socket assembly, category=electrical, unit_price_usd=19.95, stock_units=220, lead_time_days=7, supplier=Delta Marine Electrics\nRow 19: part_id=ELEC-LAMP-LED, description=LED navigation lamp 12/24 V, category=electrical, unit_price_usd=54.00, stock_units=75, lead_time_days=7, supplier=Delta Marine Electrics\nRow 20: part_id=ELEC-CABLE-2C, description=2-core marine cable 2.5 mm2 per metre, category=electrical, unit_price_usd=3.85, stock_units=1800, lead_time_days=7, supplier=Delta Marine Electrics\nRow 21: part_id=HYD-HOSE-2, description=Hydraulic hose 2 in 2SN per metre, category=hydraulics, unit_price_usd=28.60, stock_units=420, lead_time_days=28, supplier=Sunbelt Hydraulics\nRow 22: part_id=HYD-PUMP-25, description=Hydraulic pump 25 cc/rev, category=hydraulics, unit_price_usd=845.00, stock_units=7, lead_time_days=28,",
+    "section": "",
+    "index": 3
+  },
+  {
+    "doc_id": "spares_catalogue_d05ac240",
+    "chunk_id": "spares_catalogue_d05ac240#c004",
+    "text": "22: part_id=HYD-PUMP-25, description=Hydraulic pump 25 cc/rev, category=hydraulics, unit_price_usd=845.00, stock_units=7, lead_time_days=28, supplier=Sunbelt Hydraulics\nRow 23: part_id=HYD-CYL-80, description=Hydraulic cylinder 80 mm bore 400 mm stroke, category=hydraulics, unit_price_usd=1120.00, stock_units=4, lead_time_days=28, supplier=Sunbelt Hydraulics\nRow 24: part_id=HYD-FILTER-10, description=Hydraulic return filter 10 micron, category=hydraulics, unit_price_usd=62.30, stock_units=55, lead_time_days=28, supplier=Sunbelt Hydraulics\nRow 25: part_id=FAST-BOLT-M10, description=Hex bolt M10 x 40 A4-80, category=fasteners, unit_price_usd=0.86, stock_units=2400, lead_time_days=5, supplier=Keel Fasteners\nRow 26: part_id=FAST-BOLT-M16, description=Hex bolt M16 x 60 A4-80, category=fasteners, unit_price_usd=2.15, stock_units=950, lead_time_days=5, supplier=Keel Fasteners\nRow 27: part_id=FAST-NUT-M10, description=Nyloc nut M10 A4, category=fasteners, unit_price_usd=0.54, stock_units=3000, lead_time_days=5, supplier=Keel Fasteners\nRow 28: part_id=FAST-WASHER-M16, description=Flat washer",
+    "section": "",
+    "index": 4
+  },
+  {
+    "doc_id": "spares_catalogue_d05ac240",
+    "chunk_id": "spares_catalogue_d05ac240#c005",
+    "text": "unit_price_usd=0.54, stock_units=3000, lead_time_days=5, supplier=Keel Fasteners\nRow 28: part_id=FAST-WASHER-M16, description=Flat washer M16 A4, category=fasteners, unit_price_usd=0.32, stock_units=2600, lead_time_days=5, supplier=Keel Fasteners\nRow 29: part_id=FLT-HYD-10, description=Hydraulic filter element 10 micron, category=filters, unit_price_usd=14.75, stock_units=360, lead_time_days=9, supplier=Polaris Filters\nRow 30: part_id=FLT-OIL-30, description=Oil filter element 30 micron, category=filters, unit_price_usd=11.20, stock_units=480, lead_time_days=9, supplier=Polaris Filters\nRow 31: part_id=FLT-FUEL-5, description=Fuel filter element 5 micron, category=filters, unit_price_usd=18.90, stock_units=210, lead_time_days=9, supplier=Polaris Filters\nRow 32: part_id=FLT-AIR-20, description=Air filter element 20 micron, category=filters, unit_price_usd=9.60, stock_units=520, lead_time_days=9, supplier=Polaris Filters\nRow 33: part_id=SEAL-ORING-70, description=O-ring kit 70 shore A nitrile, category=seals, unit_price_usd=24.00, stock_units=130, lead_time_days=12, supplier=Bluewater",
+    "section": "",
+    "index": 5
+  },
+  {
+    "doc_id": "spares_catalogue_d05ac240",
+    "chunk_id": "spares_catalogue_d05ac240#c006",
+    "text": "description=O-ring kit 70 shore A nitrile, category=seals, unit_price_usd=24.00, stock_units=130, lead_time_days=12, supplier=Bluewater Seals\nRow 34: part_id=SEAL-ORING-VIT, description=O-ring kit 75 shore A Viton, category=seals, unit_price_usd=48.50, stock_units=64, lead_time_days=12, supplier=Bluewater Seals\nRow 35: part_id=SEAL-LIP-35, description=Rotary lip seal 35 mm, category=seals, unit_price_usd=16.25, stock_units=180, lead_time_days=12, supplier=Bluewater Seals\nRow 36: part_id=SEAL-GASKET-ISO50, description=Gasket set ISO 50 valve, category=seals, unit_price_usd=21.40, stock_units=88, lead_time_days=12, supplier=Bluewater Seals\nRow 37: part_id=CPLG-ISO50, description=Shaft coupling ISO 50 mm, category=couplings, unit_price_usd=158.00, stock_units=26, lead_time_days=16, supplier=Trident Couplings\nRow 38: part_id=CPLG-ISO80, description=Shaft coupling ISO 80 mm, category=couplings, unit_price_usd=246.00, stock_units=14, lead_time_days=16, supplier=Trident Couplings\nRow 39: part_id=CPLG-FLEX-40, description=Flexible coupling 40 mm, category=couplings, unit_price_usd=132.50,",
+    "section": "",
+    "index": 6
+  },
+  {
+    "doc_id": "spares_catalogue_d05ac240",
+    "chunk_id": "spares_catalogue_d05ac240#c007",
+    "text": "supplier=Trident Couplings\nRow 39: part_id=CPLG-FLEX-40, description=Flexible coupling 40 mm, category=couplings, unit_price_usd=132.50, stock_units=33, lead_time_days=16, supplier=Trident Couplings\nRow 40: part_id=CPLG-SPLINE-60, description=Spline coupling 60 mm, category=couplings, unit_price_usd=312.00, stock_units=8, lead_time_days=16, supplier=Trident Couplings",
+    "section": "",
+    "index": 7
+  },
+  {
+    "doc_id": "supplier_terms_7c087c9d",
+    "chunk_id": "supplier_terms_7c087c9d#c000",
+    "text": "# Northline Marine Supply - Supplier Terms\n\n## 1. Document control and status\n\nThis document records the standard trading terms used by Northline Marine Supply, a fictional supplier used for this demo. It is version 2.1, effective 15 January 2026, and it replaces version 2.0 of 1 September 2025. It applies to the 40 lines in `spares_catalogue.csv`. The catalogue is a snapshot taken at 08:00 UTC on 15 January 2026. Prices and stock in the CSV are not live. The assistant may repeat a catalogue value only if it also says that the value comes from the 15 January 2026 snapshot. The authoritative copy is in the internal Procurement Wiki. Commercial questions go to suppliers@northlinemarine.example.\n\n## 2. How to read the catalogue",
+    "section": "Northline Marine Supply - Supplier Terms",
+    "index": 0
+  },
+  {
+    "doc_id": "supplier_terms_7c087c9d",
+    "chunk_id": "supplier_terms_7c087c9d#c001",
+    "text": "copy is in the internal Procurement Wiki. Commercial questions go to suppliers@northlinemarine.example.\n\n## 2. How to read the catalogue\n\nEach CSV row has seven fields: `part_id`, `description`, `category`, `unit_price_usd`, `stock_units`, `lead_time_days` and `supplier`. Prices are in US dollars, ex-works Rotterdam, and exclude VAT, GST, customs duty, freight and insurance. `stock_units` is the count at the snapshot time, not a reservation. `lead_time_days` is the supplier's standard calendar-day lead time for that part family, measured from purchase order acknowledgment to goods arriving at the Rotterdam warehouse. It is not a guaranteed delivery date and does not include customs clearance.\n\n## 3. Standard supplier terms\n\nThe table below is exhaustive for the ten suppliers used in the catalogue. All MOQs are in the same unit as the catalogue stock count. For cable and hose lines priced per metre, one unit is one metre.",
+    "section": "2. How to read the catalogue",
+    "index": 1
+  },
+  {
+    "doc_id": "supplier_terms_7c087c9d",
+    "chunk_id": "supplier_terms_7c087c9d#c002",
+    "text": "used in the catalogue. All MOQs are in the same unit as the catalogue stock count. For cable and hose lines priced per metre, one unit is one metre.\n\n| Supplier | Payment terms | MOQ | Warranty | Standard lead | Status |\n|---|---|---:|---:|---:|---|\n| Halyard Precision | Net 30 | 2 units | 12 months | 10 days | Approved |\n| Baltic Valve Works | Net 45 | 1 unit | 18 months | 14 days | Approved |\n| Orca Pump Co | Net 30 | 1 unit | 24 months | 21 days | Approved |\n| Delta Marine Electrics | Net 30 | 4 units | 12 months | 7 days | Approved |\n| Sunbelt Hydraulics | Net 60 | 2 units | 12 months | 28 days | Approved |\n| Keel Fasteners | Net 30 | 50 units | 6 months | 5 days | Approved |\n| Polaris Filters | Net 30 | 12 units | 6 months | 9 days | Approved |\n| Atlas Bearings | Net 45 | 4 units | 18 months | 10 days | Approved |\n| Bluewater Seals | Net 30 | 6 units | 12 months | 12 days | Approved |\n| Trident Couplings | Net 30 | 2 units | 12 months | 16 days | Restricted |\n\n## 4. Payment terms",
+    "section": "3. Standard supplier terms",
+    "index": 2
+  },
+  {
+    "doc_id": "supplier_terms_7c087c9d",
+    "chunk_id": "supplier_terms_7c087c9d#c003",
+    "text": "Net 30 | 6 units | 12 months | 12 days | Approved |\n| Trident Couplings | Net 30 | 2 units | 12 months | 16 days | Restricted |\n\n## 4. Payment terms\n\nNet 30 means payment is due 30 calendar days after the invoice date. Net 45 means 45 calendar days, and Net 60 means 60 calendar days. Early-payment discounts are not offered by any supplier in this document. Invoices must quote the purchase order number. A supplier may not change payment terms by email; changes require a revised version of this document. Atlas Bearings and Baltic Valve Works are both Net 45. Sunbelt Hydraulics is the only Net 60 supplier. All other listed suppliers are Net 30.\n\n## 5. Warranty terms",
+    "section": "4. Payment terms",
+    "index": 3
+  },
+  {
+    "doc_id": "supplier_terms_7c087c9d",
+    "chunk_id": "supplier_terms_7c087c9d#c004",
+    "text": "and Baltic Valve Works are both Net 45. Sunbelt Hydraulics is the only Net 60 supplier. All other listed suppliers are Net 30.\n\n## 5. Warranty terms\n\nWarranty runs from the invoice date. The longest standard warranty is 24 months from Orca Pump Co. Baltic Valve Works and Atlas Bearings each offer 18 months. One-year, or 12-month, warranties apply to Halyard Precision, Delta Marine Electrics, Sunbelt Hydraulics, Bluewater Seals and Trident Couplings. The shortest warranty is six months, from Keel Fasteners and Polaris Filters. Warranty covers manufacturing defects only. It does not cover incorrect installation, salt-water corrosion after installation, or normal wear. The assistant may state the warranty length but may not decide whether a failed part is covered.\n\n## 6. Restricted supplier",
+    "section": "5. Warranty terms",
+    "index": 4
+  },
+  {
+    "doc_id": "supplier_terms_7c087c9d",
+    "chunk_id": "supplier_terms_7c087c9d#c005",
+    "text": "or normal wear. The assistant may state the warranty length but may not decide whether a failed part is covered.\n\n## 6. Restricted supplier\n\nTrident Couplings is restricted, not banned. Its catalogue lines remain visible and may be quoted from the snapshot. A purchase order to Trident Couplings above 2,000 USD requires written approval from the Steel Broker desk before the order is placed. Orders of 2,000 USD or less to Trident Couplings follow the normal approval thresholds in the Procurement Policy. No other supplier in this document is restricted. Halyard Precision is an approved supplier but currently has no lines in the 15 January 2026 catalogue snapshot.\n\n## 7. Lead-time rules\n\nLead time is counted in calendar days from acknowledgment. If a stock snapshot shows fewer units than the requested quantity, the shortage must be ordered rather than assumed available. Expedited freight may reduce transit time but never reduces the supplier lead time in this document. A request for a firm delivery date must be referred to the supplier; the assistant must not promise one.",
+    "section": "6. Restricted supplier",
+    "index": 5
+  },
+  {
+    "doc_id": "supplier_terms_7c087c9d",
+    "chunk_id": "supplier_terms_7c087c9d#c006",
+    "text": "the supplier lead time in this document. A request for a firm delivery date must be referred to the supplier; the assistant must not promise one.\n\n## 8. Refusal boundaries\n\nThe assistant must not claim that a price or stock level is current, must not negotiate terms, and must not give legal advice on contracts or customs classification. It must not quote tax-inclusive prices, determine VAT or GST eligibility, or state a final landed cost. It must not answer HR questions, medical questions or questions about suppliers not listed above. If a fact is absent, it says so and refers the user to procurement@northlinemarine.example.",
+    "section": "8. Refusal boundaries",
+    "index": 6
+  }
+]

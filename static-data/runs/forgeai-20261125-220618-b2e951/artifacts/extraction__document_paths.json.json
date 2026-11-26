@@ -1,0 +1,6 @@
+{
+  "path": "extraction/document_paths.json",
+  "size": 190,
+  "truncated": false,
+  "content": "{\n  \"code_of_conduct_2bf914ab\": \"documents/code_of_conduct.md\",\n  \"employee_handbook_6b64d4f4\": \"documents/employee_handbook.md\",\n  \"leave_policy_c270abf5\": \"documents/leave_policy.md\"\n}"
+}

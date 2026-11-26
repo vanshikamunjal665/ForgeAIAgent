@@ -1,0 +1,9 @@
+BRIEF: $brief
+
+TOPICS WITH DETERMINISTIC RETRIEVAL RESULTS (topic | best_score | best_chunk_id | excerpt):
+$matrix
+
+SCOPE: $scope
+MUST REFUSE: $must_refuse
+
+Adjudicate only the borderline or contradicted rows. Return the verdict JSON.

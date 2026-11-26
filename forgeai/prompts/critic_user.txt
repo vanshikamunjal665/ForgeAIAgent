@@ -1,0 +1,2 @@
+FAILING CASES (case_id | deterministic category | signals | question | answer | expected facts):
+$cases

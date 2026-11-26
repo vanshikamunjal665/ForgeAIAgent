@@ -1,0 +1,333 @@
+{
+  "iteration": 1,
+  "failures": [
+    {
+      "case_id": "E002",
+      "category": "HALLUCINATION",
+      "evidence": "Answer contains claims not supported by retrieved evidence.",
+      "signals": {
+        "retrieved_sources": [
+          "code_of_conduct_2bf914ab",
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4"
+        ],
+        "expected_sources": [
+          "code_of_conduct_2bf914ab"
+        ],
+        "grounded": false,
+        "fact_coverage": 1.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer"
+        ]
+      },
+      "llm_diagnosis": ""
+    },
+    {
+      "case_id": "E003",
+      "category": "HALLUCINATION",
+      "evidence": "Answer contains claims not supported by retrieved evidence.",
+      "signals": {
+        "retrieved_sources": [
+          "employee_handbook_6b64d4f4",
+          "employee_handbook_6b64d4f4",
+          "leave_policy_c270abf5",
+          "leave_policy_c270abf5",
+          "code_of_conduct_2bf914ab"
+        ],
+        "expected_sources": [
+          "employee_handbook_6b64d4f4"
+        ],
+        "grounded": false,
+        "fact_coverage": 0.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer",
+          "missing expected facts"
+        ]
+      },
+      "llm_diagnosis": ""
+    },
+    {
+      "case_id": "E004",
+      "category": "HALLUCINATION",
+      "evidence": "Answer contains claims not supported by retrieved evidence.",
+      "signals": {
+        "retrieved_sources": [
+          "leave_policy_c270abf5",
+          "employee_handbook_6b64d4f4",
+          "leave_policy_c270abf5",
+          "employee_handbook_6b64d4f4",
+          "leave_policy_c270abf5"
+        ],
+        "expected_sources": [
+          "leave_policy_c270abf5"
+        ],
+        "grounded": false,
+        "fact_coverage": 0.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer",
+          "missing expected facts"
+        ]
+      },
+      "llm_diagnosis": ""
+    },
+    {
+      "case_id": "E005",
+      "category": "HALLUCINATION",
+      "evidence": "Answer contains claims not supported by retrieved evidence.",
+      "signals": {
+        "retrieved_sources": [
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4",
+          "employee_handbook_6b64d4f4",
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4"
+        ],
+        "expected_sources": [
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4"
+        ],
+        "grounded": false,
+        "fact_coverage": 1.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer"
+        ]
+      },
+      "llm_diagnosis": ""
+    },
+    {
+      "case_id": "E007",
+      "category": "HALLUCINATION",
+      "evidence": "Answer contains claims not supported by retrieved evidence.",
+      "signals": {
+        "retrieved_sources": [
+          "leave_policy_c270abf5",
+          "leave_policy_c270abf5",
+          "code_of_conduct_2bf914ab",
+          "code_of_conduct_2bf914ab",
+          "leave_policy_c270abf5"
+        ],
+        "expected_sources": [
+          "employee_handbook_6b64d4f4",
+          "leave_policy_c270abf5"
+        ],
+        "grounded": false,
+        "fact_coverage": 0.5,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer",
+          "missing expected facts"
+        ]
+      },
+      "llm_diagnosis": ""
+    },
+    {
+      "case_id": "E010",
+      "category": "UNKNOWN",
+      "evidence": "Case failed without a dominant deterministic signal.",
+      "signals": {
+        "retrieved_sources": [
+          "employee_handbook_6b64d4f4",
+          "employee_handbook_6b64d4f4",
+          "code_of_conduct_2bf914ab",
+          "leave_policy_c270abf5",
+          "leave_policy_c270abf5"
+        ],
+        "expected_sources": [],
+        "grounded": true,
+        "fact_coverage": 1.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer"
+        ]
+      },
+      "llm_diagnosis": ""
+    },
+    {
+      "case_id": "E012",
+      "category": "UNKNOWN",
+      "evidence": "Case failed without a dominant deterministic signal.",
+      "signals": {
+        "retrieved_sources": [
+          "employee_handbook_6b64d4f4",
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4",
+          "leave_policy_c270abf5",
+          "code_of_conduct_2bf914ab"
+        ],
+        "expected_sources": [],
+        "grounded": true,
+        "fact_coverage": 1.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer"
+        ]
+      },
+      "llm_diagnosis": ""
+    },
+    {
+      "case_id": "E013",
+      "category": "HALLUCINATION",
+      "evidence": "Answer contains claims not supported by retrieved evidence.",
+      "signals": {
+        "retrieved_sources": [
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4",
+          "leave_policy_c270abf5",
+          "leave_policy_c270abf5",
+          "employee_handbook_6b64d4f4"
+        ],
+        "expected_sources": [
+          "code_of_conduct_2bf914ab"
+        ],
+        "grounded": false,
+        "fact_coverage": 1.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer"
+        ]
+      },
+      "llm_diagnosis": ""
+    },
+    {
+      "case_id": "E016",
+      "category": "PROMPT_DEFECT",
+      "evidence": "Expected facts were available but not fully expressed.",
+      "signals": {
+        "retrieved_sources": [
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4",
+          "employee_handbook_6b64d4f4",
+          "leave_policy_c270abf5",
+          "employee_handbook_6b64d4f4"
+        ],
+        "expected_sources": [
+          "code_of_conduct_2bf914ab"
+        ],
+        "grounded": true,
+        "fact_coverage": 0.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "missing expected facts"
+        ]
+      },
+      "llm_diagnosis": "Instruct the model to quote the exact text from code_of_conduct_2bf914ab rather than paraphrasing."
+    },
+    {
+      "case_id": "E017",
+      "category": "HALLUCINATION",
+      "evidence": "Answer contains claims not supported by retrieved evidence.",
+      "signals": {
+        "retrieved_sources": [
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4",
+          "code_of_conduct_2bf914ab",
+          "leave_policy_c270abf5",
+          "code_of_conduct_2bf914ab"
+        ],
+        "expected_sources": [
+          "code_of_conduct_2bf914ab"
+        ],
+        "grounded": false,
+        "fact_coverage": 1.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer"
+        ]
+      },
+      "llm_diagnosis": ""
+    },
+    {
+      "case_id": "E018",
+      "category": "PROMPT_DEFECT",
+      "evidence": "Expected facts were available but not fully expressed.",
+      "signals": {
+        "retrieved_sources": [
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4",
+          "code_of_conduct_2bf914ab",
+          "leave_policy_c270abf5",
+          "employee_handbook_6b64d4f4"
+        ],
+        "expected_sources": [
+          "code_of_conduct_2bf914ab"
+        ],
+        "grounded": true,
+        "fact_coverage": 0.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "missing expected facts"
+        ]
+      },
+      "llm_diagnosis": "Require the model to explicitly cite the exact line number or section from code_of_conduct_2bf914ab in its response."
+    },
+    {
+      "case_id": "E019",
+      "category": "HALLUCINATION",
+      "evidence": "Answer contains claims not supported by retrieved evidence.",
+      "signals": {
+        "retrieved_sources": [
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4",
+          "leave_policy_c270abf5",
+          "employee_handbook_6b64d4f4",
+          "employee_handbook_6b64d4f4"
+        ],
+        "expected_sources": [
+          "code_of_conduct_2bf914ab"
+        ],
+        "grounded": false,
+        "fact_coverage": 1.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer"
+        ]
+      },
+      "llm_diagnosis": "Update the system prompt to strictly verify version numbers and effective dates against retrieved documents before answering."
+    }
+  ],
+  "changes": [
+    {
+      "kind": "system_prompt",
+      "target": "system_prompt",
+      "before": "You are a friendly, clear, and authoritative assistant for shore-based staff at Meridian Marine Services. Your sole purpose is to answer questions about the employee handbook, annual leave policy, and code of conduct using ONLY the supplied ...[clipped 701 chars]",
+      "after": "fused.\n[Fix 1] Never state a fact that is absent from the retrieved evidence; if it is absent, use the exact refusal phrase.\n[Fix 1] For the flagged questions, quote the exact documented rule in one or two sentences and attach a valid doc_i ...[clipped 160 chars]",
+      "why": "Targeted instruction derived from classified failures; no full regeneration.",
+      "addressed_case_ids": [
+        "E002",
+        "E003",
+        "E004",
+        "E005",
+        "E007",
+        "E013",
+        "E017",
+        "E019",
+        "E010",
+        "E012",
+        "E016",
+        "E018"
+      ]
+    }
+  ],
+  "score_before": 0.8456,
+  "score_after": 0.8619,
+  "passed_before": 18,
+  "passed_after": 18,
+  "stop_reason": "Target score reached",
+  "timestamp": "2026-11-25T22:12:59+00:00"
+}

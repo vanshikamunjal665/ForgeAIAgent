@@ -1,0 +1,146 @@
+[
+  {
+    "path": "agent_definition.json",
+    "name": "agent_definition.json",
+    "size": 3267,
+    "kind": "json"
+  },
+  {
+    "path": "chunks.json",
+    "name": "chunks.json",
+    "size": 23921,
+    "kind": "json"
+  },
+  {
+    "path": "documents/procurement_policy.md",
+    "name": "procurement_policy.md",
+    "size": 5117,
+    "kind": "md"
+  },
+  {
+    "path": "documents/spares_catalogue.csv",
+    "name": "spares_catalogue.csv",
+    "size": 3290,
+    "kind": "csv"
+  },
+  {
+    "path": "documents/supplier_terms.md",
+    "name": "supplier_terms.md",
+    "size": 4989,
+    "kind": "md"
+  },
+  {
+    "path": "documents.json",
+    "name": "documents.json",
+    "size": 773,
+    "kind": "json"
+  },
+  {
+    "path": "extraction/chunks.json",
+    "name": "chunks.json",
+    "size": 23921,
+    "kind": "json"
+  },
+  {
+    "path": "extraction/document_paths.json",
+    "name": "document_paths.json",
+    "size": 199,
+    "kind": "json"
+  },
+  {
+    "path": "extraction/documents.json",
+    "name": "documents.json",
+    "size": 773,
+    "kind": "json"
+  },
+  {
+    "path": "final_report.md",
+    "name": "final_report.md",
+    "size": 15957,
+    "kind": "md"
+  },
+  {
+    "path": "final_scorecard.json",
+    "name": "final_scorecard.json",
+    "size": 21325,
+    "kind": "json"
+  },
+  {
+    "path": "generated_evals.json",
+    "name": "generated_evals.json",
+    "size": 10234,
+    "kind": "json"
+  },
+  {
+    "path": "groundability.json",
+    "name": "groundability.json",
+    "size": 6052,
+    "kind": "json"
+  },
+  {
+    "path": "initial_scorecard.json",
+    "name": "initial_scorecard.json",
+    "size": 21325,
+    "kind": "json"
+  },
+  {
+    "path": "input/brief.json",
+    "name": "brief.json",
+    "size": 692,
+    "kind": "json"
+  },
+  {
+    "path": "input/requirements.json",
+    "name": "requirements.json",
+    "size": 3465,
+    "kind": "json"
+  },
+  {
+    "path": "iteration_logs/iteration_1.json",
+    "name": "iteration_1.json",
+    "size": 9865,
+    "kind": "json"
+  },
+  {
+    "path": "iteration_logs/iteration_2.json",
+    "name": "iteration_2.json",
+    "size": 6214,
+    "kind": "json"
+  },
+  {
+    "path": "llm_calls.jsonl",
+    "name": "llm_calls.jsonl",
+    "size": 20719,
+    "kind": "jsonl"
+  },
+  {
+    "path": "manifest.json",
+    "name": "manifest.json",
+    "size": 2375,
+    "kind": "json"
+  },
+  {
+    "path": "scorecards/all.json",
+    "name": "all.json",
+    "size": 44911,
+    "kind": "json"
+  },
+  {
+    "path": "scorecards/iteration_1.json",
+    "name": "iteration_1.json",
+    "size": 21284,
+    "kind": "json"
+  },
+  {
+    "path": "scorecards/iteration_2.json",
+    "name": "iteration_2.json",
+    "size": 21265,
+    "kind": "json"
+  },
+  {
+    "path": "tool_registry.json",
+    "name": "tool_registry.json",
+    "size": 368,
+    "kind": "json"
+  }
+]

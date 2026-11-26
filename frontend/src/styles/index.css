@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  --color-ink-950: #050810;
+  --color-ink-900: #080e1b;
+  --color-ink-850: #0b1324;
+  --color-ink-800: #101a2e;
+  --color-ink-750: #152139;
+  --color-ink-700: #1b2a46;
+  --color-edge: #1e2c48;
+  --color-muted: #8ba0bd;
+
+  --color-forge-cyan: #4cc9f0;
+  --color-forge-blue: #5b8cff;
+  --color-forge-violet: #a78bfa;
+  --color-forge-success: #43d6a3;
+  --color-forge-warning: #f6c56b;
+  --color-forge-danger: #fb7185;
+}
+
+:root {
+  color-scheme: dark;
+  font-family: var(--font-sans);
+  background: var(--color-ink-950);
+  color: #e8eef9;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 520px at 78% -12%, rgba(91, 140, 255, 0.13), transparent 70%),
+    radial-gradient(760px 460px at 8% 10%, rgba(167, 139, 250, 0.08), transparent 68%),
+    var(--color-ink-950);
+}
+
+::selection {
+  background: rgba(91, 140, 255, 0.32);
+  color: #fff;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--color-forge-cyan);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #223154;
+  border: 3px solid var(--color-ink-950);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2d4270;
+}
+
+@utility panel {
+  background: linear-gradient(180deg, rgba(16, 26, 46, 0.92), rgba(10, 17, 32, 0.92));
+  border: 1px solid rgba(120, 150, 205, 0.16);
+  border-radius: 1rem;
+  box-shadow: 0 18px 50px -30px rgba(0, 0, 0, 0.9);
+}
+
+@utility panel-raised {
+  background: linear-gradient(180deg, rgba(21, 33, 57, 0.96), rgba(12, 20, 36, 0.96));
+  border: 1px solid rgba(120, 150, 205, 0.2);
+  border-radius: 1rem;
+  box-shadow: 0 22px 60px -32px rgba(0, 0, 0, 0.95);
+}
+
+@utility hairline {
+  border: 1px solid rgba(130, 158, 205, 0.14);
+}
+
+@utility grid-field {
+  background-image:
+    linear-gradient(rgba(109, 140, 190, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(109, 140, 190, 0.07) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 35%, transparent 100%);
+}
+
+@utility text-gradient {
+  background: linear-gradient(120deg, #eaf1ff 10%, #9ec5ff 48%, #c7b3ff 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+@utility control {
+  width: 100%;
+  border-radius: 0.625rem;
+  border: 1px solid rgba(130, 158, 205, 0.18);
+  background: rgba(7, 13, 25, 0.72);
+  color: #e8eef9;
+  padding: 0.6875rem 0.875rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.control:focus {
+  outline: none;
+  border-color: rgba(76, 201, 240, 0.65);
+  box-shadow: 0 0 0 3px rgba(76, 201, 240, 0.12);
+  background: rgba(9, 16, 30, 0.92);
+}
+
+.control::placeholder {
+  color: #647994;
+}
+
+@keyframes forge-flow {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+@keyframes forge-pulse {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.12); }
+}
+
+@keyframes forge-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-flow {
+  animation: forge-flow 2.6s linear infinite;
+}
+
+.animate-pulse-soft {
+  animation: forge-pulse 3.4s ease-in-out infinite;
+}
+
+.rise-in {
+  animation: forge-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

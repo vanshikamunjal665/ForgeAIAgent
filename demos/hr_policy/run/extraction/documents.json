@@ -1,0 +1,29 @@
+[
+  {
+    "doc_id": "code_of_conduct_2bf914ab",
+    "filename": "code_of_conduct.md",
+    "kind": "md",
+    "chars": 4952,
+    "chunk_count": 7,
+    "sha256": "2bf914ab686819cfcb0caec319a54e93b1054b57f1881d8660609213da210ee8",
+    "note": ""
+  },
+  {
+    "doc_id": "employee_handbook_6b64d4f4",
+    "filename": "employee_handbook.md",
+    "kind": "md",
+    "chars": 5662,
+    "chunk_count": 9,
+    "sha256": "6b64d4f4e3aa0f8ee52f491a8564ecb954f52d84d95d4b76969e6eff273bbd96",
+    "note": ""
+  },
+  {
+    "doc_id": "leave_policy_c270abf5",
+    "filename": "leave_policy.md",
+    "kind": "md",
+    "chars": 5205,
+    "chunk_count": 7,
+    "sha256": "c270abf5e481c34aaf3efe111a4c52c15a3ca715061a9cb826d08e9c6656cfa2",
+    "note": ""
+  }
+]

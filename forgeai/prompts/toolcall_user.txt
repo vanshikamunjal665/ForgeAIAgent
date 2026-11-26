@@ -1,0 +1,4 @@
+QUESTION: $question
+
+ENABLED TOOLS (name | parameters | when_to_use):
+$tools

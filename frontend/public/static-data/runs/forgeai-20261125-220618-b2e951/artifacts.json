@@ -1,0 +1,134 @@
+[
+  {
+    "path": "agent_definition.json",
+    "name": "agent_definition.json",
+    "size": 2920,
+    "kind": "json"
+  },
+  {
+    "path": "chunks.json",
+    "name": "chunks.json",
+    "size": 23126,
+    "kind": "json"
+  },
+  {
+    "path": "documents/code_of_conduct.md",
+    "name": "code_of_conduct.md",
+    "size": 4953,
+    "kind": "md"
+  },
+  {
+    "path": "documents/employee_handbook.md",
+    "name": "employee_handbook.md",
+    "size": 5663,
+    "kind": "md"
+  },
+  {
+    "path": "documents/leave_policy.md",
+    "name": "leave_policy.md",
+    "size": 5206,
+    "kind": "md"
+  },
+  {
+    "path": "documents.json",
+    "name": "documents.json",
+    "size": 763,
+    "kind": "json"
+  },
+  {
+    "path": "extraction/chunks.json",
+    "name": "chunks.json",
+    "size": 23126,
+    "kind": "json"
+  },
+  {
+    "path": "extraction/document_paths.json",
+    "name": "document_paths.json",
+    "size": 190,
+    "kind": "json"
+  },
+  {
+    "path": "extraction/documents.json",
+    "name": "documents.json",
+    "size": 763,
+    "kind": "json"
+  },
+  {
+    "path": "final_report.md",
+    "name": "final_report.md",
+    "size": 11352,
+    "kind": "md"
+  },
+  {
+    "path": "final_scorecard.json",
+    "name": "final_scorecard.json",
+    "size": 23485,
+    "kind": "json"
+  },
+  {
+    "path": "generated_evals.json",
+    "name": "generated_evals.json",
+    "size": 10106,
+    "kind": "json"
+  },
+  {
+    "path": "groundability.json",
+    "name": "groundability.json",
+    "size": 6065,
+    "kind": "json"
+  },
+  {
+    "path": "initial_scorecard.json",
+    "name": "initial_scorecard.json",
+    "size": 25269,
+    "kind": "json"
+  },
+  {
+    "path": "input/brief.json",
+    "name": "brief.json",
+    "size": 678,
+    "kind": "json"
+  },
+  {
+    "path": "input/requirements.json",
+    "name": "requirements.json",
+    "size": 3315,
+    "kind": "json"
+  },
+  {
+    "path": "iteration_logs/iteration_1.json",
+    "name": "iteration_1.json",
+    "size": 10346,
+    "kind": "json"
+  },
+  {
+    "path": "llm_calls.jsonl",
+    "name": "llm_calls.jsonl",
+    "size": 13846,
+    "kind": "jsonl"
+  },
+  {
+    "path": "manifest.json",
+    "name": "manifest.json",
+    "size": 2350,
+    "kind": "json"
+  },
+  {
+    "path": "scorecards/all.json",
+    "name": "all.json",
+    "size": 51107,
+    "kind": "json"
+  },
+  {
+    "path": "scorecards/iteration_1.json",
+    "name": "iteration_1.json",
+    "size": 23485,
+    "kind": "json"
+  },
+  {
+    "path": "tool_registry.json",
+    "name": "tool_registry.json",
+    "size": 157,
+    "kind": "json"
+  }
+]

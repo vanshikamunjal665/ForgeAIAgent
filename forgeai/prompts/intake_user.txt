@@ -1,0 +1,12 @@
+BRIEF:
+$brief
+
+DOCUMENT INVENTORY (doc_id | filename | kind | extracted headings):
+$inventory
+
+ALREADY PROVIDED ANSWERS TO CLARIFYING QUESTIONS:
+$answers
+
+PROJECT NAME HINT: $project_name
+
+Write the requirements JSON. Use only doc ids that appear in the inventory.

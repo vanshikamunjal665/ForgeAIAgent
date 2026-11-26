@@ -1,0 +1,6 @@
+{
+  "path": "extraction/document_paths.json",
+  "size": 199,
+  "truncated": false,
+  "content": "{\n  \"procurement_policy_e309abb6\": \"documents/procurement_policy.md\",\n  \"spares_catalogue_d05ac240\": \"documents/spares_catalogue.csv\",\n  \"supplier_terms_7c087c9d\": \"documents/supplier_terms.md\"\n}"
+}

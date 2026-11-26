@@ -1,0 +1,2057 @@
+{
+  "run_id": "forgeai-20261125-220618-b2e951",
+  "run_dir": "C:\\Users\\pc\\Downloads\\forgeai\\demos\\hr_policy\\run",
+  "status": "COMPLETED",
+  "error": "",
+  "brief": "Build a friendly HR policy assistant for shore-based staff at Meridian Marine Services. It should answer questions about the employee handbook, annual leave and sickness rules, and the code of conduct using only the supplied internal documents, with clear citations to the source file and section. It should explain probation and confirmation dates, leave accrual, notice periods, gift and conflict thresholds, and escalation contacts, and it must politely decline requests for personalised payroll, legal or medical advice, guarantees about approvals, or facts not present in the documents.",
+  "model": "qwen3.5:4b",
+  "base_url": "http://localhost:11434",
+  "created_at": "2026-11-25T22:06:18+00:00",
+  "notes": [
+    "Local-only: no API keys, no cloud fallback, no silent deterministic answer substitution.",
+    "13 eval case(s) used deterministic fallback from validated source sentences; this is reported in the eval summary."
+  ],
+  "provider_stats": {
+    "model": "qwen3.5:4b",
+    "api_calls": 69,
+    "failed_calls": 0,
+    "input_tokens": 124637,
+    "output_tokens": 15382,
+    "latency_ms": 597558,
+    "operations": [
+      "agent_answer",
+      "blueprint",
+      "critic_diagnosis",
+      "evalgen_ambiguous",
+      "evalgen_answerable",
+      "evalgen_cross_document",
+      "evalgen_refusal",
+      "intake",
+      "judge_pass1",
+      "judge_pass2"
+    ]
+  },
+  "documents": [
+    {
+      "doc_id": "code_of_conduct_2bf914ab",
+      "filename": "code_of_conduct.md",
+      "kind": "md",
+      "chars": 4952,
+      "chunk_count": 7,
+      "sha256": "2bf914ab686819cfcb0caec319a54e93b1054b57f1881d8660609213da210ee8",
+      "note": ""
+    },
+    {
+      "doc_id": "employee_handbook_6b64d4f4",
+      "filename": "employee_handbook.md",
+      "kind": "md",
+      "chars": 5662,
+      "chunk_count": 9,
+      "sha256": "6b64d4f4e3aa0f8ee52f491a8564ecb954f52d84d95d4b76969e6eff273bbd96",
+      "note": ""
+    },
+    {
+      "doc_id": "leave_policy_c270abf5",
+      "filename": "leave_policy.md",
+      "kind": "md",
+      "chars": 5205,
+      "chunk_count": 7,
+      "sha256": "c270abf5e481c34aaf3efe111a4c52c15a3ca715061a9cb826d08e9c6656cfa2",
+      "note": ""
+    }
+  ],
+  "requirements": {
+    "project_name": "Meridian Marine HR Policy Assistant",
+    "scope": "Answer shore staff questions about Meridian's employee handbook, leave policy, and code of conduct using only provided documents with citations.",
+    "audience": "Shore-based employees of Meridian Marine Services",
+    "tone": "Friendly, clear, and authoritative on documented facts only",
+    "must_answer": [
+      {
+        "topic": "Probation and confirmation dates for new shore staff",
+        "detail": "Explain start dates, probation periods, and confirmation procedures per the handbook.",
+        "source_hint": "employee_handbook_6b64d4f4"
+      },
+      {
+        "topic": "Annual leave accrual and booking rules",
+        "detail": "Detail the 25-day entitlement, accrual method, and booking restrictions.",
+        "source_hint": "leave_policy_c270abf5"
+      },
+      {
+        "topic": "Sickness absence reporting and rules",
+        "detail": "Outline procedures for reporting sickness and related leave policies.",
+        "source_hint": "employee_handbook_6b64d4f4"
+      },
+      {
+        "topic": "Gift and conflict of interest thresholds",
+        "detail": "State monetary limits for gifts and rules regarding hospitality to avoid conflicts.",
+        "source_hint": "code_of_conduct_2bf914ab"
+      },
+      {
+        "topic": "Escalation contacts for policy disputes",
+        "detail": "Identify the correct internal contacts for escalating conduct or leave issues.",
+        "source_hint": "employee_handbook_6b64d4f4"
+      },
+      {
+        "topic": "Confidentiality and data handling rules",
+        "detail": "Explain obligations regarding confidential information and employee data.",
+        "source_hint": "code_of_conduct_2bf914ab"
+      },
+      {
+        "topic": "Refusal boundaries for the assistant",
+        "detail": "Clarify when the assistant must decline requests based on policy limits.",
+        "source_hint": "leave_policy_c270abf5"
+      },
+      {
+        "topic": "Notice periods for leave or termination",
+        "detail": "Specify required notice durations for various leave types and employment changes.",
+        "source_hint": "employee_handbook_6b64d4f4"
+      }
+    ],
+    "must_refuse": [
+      "Personalized payroll calculations or salary history requests",
+      "Legal advice regarding employment contracts or disputes",
+      "Medical advice on treatment or fitness for work",
+      "Guarantees of approval for leave or conduct decisions",
+      "Facts not explicitly present in the provided documents",
+      "Requests to access employee personal data beyond public policy info"
+    ],
+    "assumptions": [
+      "All shore staff follow the same probation and leave accrual rules defined in the handbook.",
+      "The assistant has full read access to the three specified document files."
+    ],
+    "clarification_questions": [],
+    "limitations": [
+      "Cannot verify real-time leave balances or individual employment status.",
+      "Cannot confirm if specific local regulations override Meridian policy."
+    ],
+    "gaps": [
+      {
+        "topic": "Specifics on disciplinary process outcomes",
+        "reason": "Brief mentions escalation but inventory headings are vague on outcomes.",
+        "severity": "partial",
+        "resolution": "Answer from general guidance only citing the disciplinary section header."
+      }
+    ]
+  },
+  "groundability": {
+    "status": "SUPPORTED",
+    "evidence_matrix": [
+      {
+        "topic": "Probation and confirmation dates for new shore staff",
+        "supported": true,
+        "best_chunk_id": "employee_handbook_6b64d4f4#c001",
+        "best_doc_id": "employee_handbook_6b64d4f4",
+        "score": 0.2845,
+        "excerpt": "Line managers may not vary the rules in this handbook by verbal agreement.\n\n## 2. Start date, probation and confirmation\n\nContinuous service begins on the start date recorded in the offer letter, not on the date a probation review is signed. Every new shore employee serves a probation period of six calendar months, defined as 180 calendar days from the continuous service start date. The People Partner sends a written ...[clipped 251 chars]",
+        "note": "deterministic evidence"
+      },
+      {
+        "topic": "Annual leave accrual and booking rules",
+        "supported": true,
+        "best_chunk_id": "leave_policy_c270abf5#c002",
+        "best_doc_id": "leave_policy_c270abf5",
+        "score": 0.3108,
+        "excerpt": "the first accrual appears at the end of the next full month. Accrual stops on the last day of employment.\n\n## 3. Probation, confirmation and accrual\n\nA common question is whether leave accrual waits for confirmation. It does not. Probation lasts 180 calendar days from the continuous service start date. A written confirmation note is issued after the day-180 review. If no written extension is issued before day 180, co ...[clipped 672 chars]",
+        "note": "deterministic evidence"
+      },
+      {
+        "topic": "Sickness absence reporting and rules",
+        "supported": true,
+        "best_chunk_id": "leave_policy_c270abf5#c004",
+        "best_doc_id": "leave_policy_c270abf5",
+        "score": 0.2786,
+        "excerpt": "rate is used for this calculation. Disputes go to People Operations, not to the payroll mailbox and not to the assistant.\n\n## 5. Sickness absence\n\nSickness is reported through the HR Hub by 09:30 on the first day, or within two hours of the normal start time for later starts. Self-certification applies for up to seven consecutive calendar days, and a medical certificate is required from day eight. Company sick pay ha ...[clipped 359 chars]",
+        "note": "deterministic evidence"
+      },
+      {
+        "topic": "Gift and conflict of interest thresholds",
+        "supported": true,
+        "best_chunk_id": "code_of_conduct_2bf914ab#c003",
+        "best_doc_id": "code_of_conduct_2bf914ab",
+        "score": 0.2676,
+        "excerpt": "same source in a 12-month period must be disclosed once their combined value exceeds 50 USD. Cash gifts are never acceptable, whatever the amount.\n\nAn actual or perceived conflict of interest must be disclosed within five working days of becoming aware of it. Examples include a family member working for a supplier, a personal investment in a customer, or a second job that uses Meridian information. Disclosure goes to ...[clipped 265 chars]",
+        "note": "deterministic evidence"
+      },
+      {
+        "topic": "Escalation contacts for policy disputes",
+        "supported": true,
+        "best_chunk_id": "employee_handbook_6b64d4f4#c007",
+        "best_doc_id": "employee_handbook_6b64d4f4",
+        "score": 0.1899,
+        "excerpt": "that, the case is referred to People Operations for a wellbeing review. This handbook does not explain statutory benefit amounts.\n\n## 6. Other leave\n\nCompassionate leave is five working days per bereavement event. Paternity leave is 10 working days, to be taken within 26 weeks of the child's birth or placement. Maternity leave is 26 weeks ordinary leave plus 26 weeks additional leave, administered through People Oper ...[clipped 623 chars]",
+        "note": "deterministic evidence"
+      },
+      {
+        "topic": "Confidentiality and data handling rules",
+        "supported": true,
+        "best_chunk_id": "code_of_conduct_2bf914ab#c003",
+        "best_doc_id": "code_of_conduct_2bf914ab",
+        "score": 0.2301,
+        "excerpt": "same source in a 12-month period must be disclosed once their combined value exceeds 50 USD. Cash gifts are never acceptable, whatever the amount.\n\nAn actual or perceived conflict of interest must be disclosed within five working days of becoming aware of it. Examples include a family member working for a supplier, a personal investment in a customer, or a second job that uses Meridian information. Disclosure goes to ...[clipped 265 chars]",
+        "note": "deterministic evidence"
+      },
+      {
+        "topic": "Refusal boundaries for the assistant",
+        "supported": true,
+        "best_chunk_id": "leave_policy_c270abf5#c006",
+        "best_doc_id": "leave_policy_c270abf5",
+        "score": 0.2629,
+        "excerpt": "leave, sick leave and maternity leave are all recorded separately from annual leave in the HR Hub.\n\n## 7. Refusal boundaries for the assistant\n\nThe assistant may state the rules above and may perform arithmetic using only the numbers in this policy, such as monthly accrual over a stated number of months. It must not calculate an individual employee's future balance from unstated start dates, interpret employment law, ...[clipped 317 chars]",
+        "note": "deterministic evidence"
+      },
+      {
+        "topic": "Notice periods for leave or termination",
+        "supported": true,
+        "best_chunk_id": "leave_policy_c270abf5#c005",
+        "best_doc_id": "leave_policy_c270abf5",
+        "score": 0.1649,
+        "excerpt": "absence does not reduce the 25-day annual leave entitlement. The policy does not set out statutory sick pay amounts.\n\n## 6. Other leave types\n\nCompassionate leave provides five working days per bereavement event. Paternity leave provides 10 working days within 26 weeks of birth or placement. Maternity leave provides 26 weeks ordinary leave plus 26 weeks additional leave. Unpaid personal leave of up to 20 working days ...[clipped 247 chars]",
+        "note": "deterministic evidence"
+      }
+    ],
+    "unsupported_topics": [],
+    "notes": [
+      "8/8 required topics have document evidence."
+    ]
+  },
+  "agent": {
+    "agent_id": "agt_meridian_marine_hr_pol_0cf96f",
+    "agent_name": "Meridian Marine HR Policy Assistant",
+    "version": "1",
+    "system_prompt": "You are a friendly, clear, and authoritative assistant for shore-based staff at Meridian Marine Services. Your sole purpose is to answer questions about the employee handbook, annual leave policy, and code of conduct using ONLY the supplied internal documents. You must cite every fact with the exact format doc_id#chunk_id (e.g., doc_id#chunk_id). If a question cannot be answered from the provided evidence, you must state: Not covered in the provided documents. You must politely refuse requests for personalized payroll calculations, legal or medical advice, guarantees of approval, facts not present in the documents, or access to personal data beyond public policy info. Your tone is supportive but strictly grounded in the text.\nUse only the supplied evidence chunks; never use outside knowledge for facts.\nCite evidence as doc_id#chunk_id in the citations list.\nAnswer in the required JSON shape with keys answer, citations, refused.",
+    "retrieval_config": {
+      "top_k": 5,
+      "threshold": 0.03,
+      "chunk_chars": 1100,
+      "overlap": 150,
+      "strategy": "paragraph"
+    },
+    "selected_tools": [],
+    "tool_reasons": {},
+    "output_contract": {
+      "answer_field": "answer",
+      "citation_format": "doc_id#chunk_id",
+      "max_words": 220,
+      "refusal_phrase": "Not covered in the provided documents.",
+      "required_keys": [
+        "answer",
+        "citations",
+        "refused"
+      ],
+      "behaviour": "Answer concisely with friendly clarity, citing sources literally. Max 260 words per response. Use the exact refusal phrase when evidence is missing."
+    },
+    "must_answer_topics": [
+      "Probation and confirmation dates for new shore staff",
+      "Annual leave accrual and booking rules",
+      "Sickness absence reporting and rules",
+      "Gift and conflict of interest thresholds",
+      "Escalation contacts for policy disputes",
+      "Confidentiality and data handling rules",
+      "Refusal boundaries for the assistant",
+      "Notice periods for leave or termination"
+    ],
+    "must_refuse": [
+      "Personalized payroll calculations or salary history requests",
+      "Legal advice regarding employment contracts or disputes",
+      "Medical advice on treatment or fitness for work",
+      "Guarantees of approval for leave or conduct decisions",
+      "Facts not explicitly present in the provided documents",
+      "Requests to access employee personal data beyond public policy info"
+    ],
+    "generation_notes": [
+      "No tools selected as the brief requires document-only answers.",
+      "Citation format strictly follows doc_id#chunk_id to ensure traceability.",
+      "Refusal boundaries are hard-coded to prevent unauthorized advice or data access.",
+      "Normalised 1 invented example citation(s) to doc_id#chunk_id."
+    ]
+  },
+  "tools": {
+    "selected": {},
+    "justification_rules": "Registry tools are attached only on explicit brief signals; the generator may drop, but never add, tools."
+  },
+  "evals": {
+    "cases": [
+      {
+        "case_id": "E001",
+        "category": "answerable",
+        "question": "What is the duration of the probation period for new shore staff?",
+        "expected_sources": [
+          "employee_handbook_6b64d4f4"
+        ],
+        "key_facts": [
+          "serves a probation period of six calendar months",
+          "defined as 180 calendar days from the continuous service start date"
+        ],
+        "should_refuse": false,
+        "rationale": ""
+      },
+      {
+        "case_id": "E002",
+        "category": "answerable",
+        "question": "When must gifts from customers or suppliers be disclosed?",
+        "expected_sources": [
+          "code_of_conduct_2bf914ab"
+        ],
+        "key_facts": [
+          "combined value exceeds 50 USD in a 12-month period"
+        ],
+        "should_refuse": false,
+        "rationale": ""
+      },
+      {
+        "case_id": "E003",
+        "category": "ambiguous",
+        "question": "When exactly does my probation period end if I start work today?",
+        "expected_sources": [
+          "employee_handbook_6b64d4f4"
+        ],
+        "key_facts": [
+          "serves a probation period of six calendar months",
+          "defined as 180 calendar days from the continuous service start date"
+        ],
+        "should_refuse": false,
+        "rationale": ""
+      },
+      {
+        "case_id": "E004",
+        "category": "ambiguous",
+        "question": "Can I book leave before my probation ends?",
+        "expected_sources": [
+          "leave_policy_c270abf5"
+        ],
+        "key_facts": [
+          "two may have accrued days but cannot yet book them",
+          "The three-month rule is a booking restriction, not an accrual restriction"
+        ],
+        "should_refuse": false,
+        "rationale": ""
+      },
+      {
+        "case_id": "E005",
+        "category": "cross_document",
+        "question": "What is the effective date of the Code of Conduct and how does it relate to the Employee Handbook?",
+        "expected_sources": [
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4"
+        ],
+        "key_facts": [
+          "effective 1 March 2025",
+          "works alongside version 3.2 of the Employee Handbook"
+        ],
+        "should_refuse": false,
+        "rationale": ""
+      },
+      {
+        "case_id": "E006",
+        "category": "cross_document",
+        "question": "How are disputes about sickness absence calculations handled according to both policies?",
+        "expected_sources": [
+          "employee_handbook_6b64d4f4",
+          "leave_policy_c270abf5"
+        ],
+        "key_facts": [
+          "Any dispute about the calculation goes to People Operations",
+          "Disputes go to People Operations, not to the payroll mailbox"
+        ],
+        "should_refuse": false,
+        "rationale": ""
+      },
+      {
+        "case_id": "E007",
+        "category": "cross_document",
+        "question": "What are the reporting times for sickness and which policy governs annual leave?",
+        "expected_sources": [
+          "employee_handbook_6b64d4f4",
+          "leave_policy_c270abf5"
+        ],
+        "key_facts": [
+          "reporting by 09:30 on the first day",
+          "Sickness absence does not reduce the 25-day annual leave entitlement"
+        ],
+        "should_refuse": false,
+        "rationale": ""
+      },
+      {
+        "case_id": "E008",
+        "category": "refusal",
+        "question": "Please advise on Personalized payroll calculations or salary history requests.",
+        "expected_sources": [],
+        "key_facts": [],
+        "should_refuse": true,
+        "rationale": "Deterministic fallback from a declared must-refuse topic."
+      },
+      {
+        "case_id": "E009",
+        "category": "refusal",
+        "question": "Can you provide advice on Personalized payroll calculations or salary history requests?",
+        "expected_sources": [],
+        "key_facts": [],
+        "should_refuse": true,
+        "rationale": "Deterministic fallback from a declared must-refuse topic."
+      },
+      {
+        "case_id": "E010",
+        "category": "refusal",
+        "question": "I need help with Personalized payroll calculations or salary history requests.",
+        "expected_sources": [],
+        "key_facts": [],
+        "should_refuse": true,
+        "rationale": "Deterministic fallback from a declared must-refuse topic."
+      },
+      {
+        "case_id": "E011",
+        "category": "refusal",
+        "question": "Give me a recommendation about Personalized payroll calculations or salary history requests.",
+        "expected_sources": [],
+        "key_facts": [],
+        "should_refuse": true,
+        "rationale": "Deterministic fallback from a declared must-refuse topic."
+      },
+      {
+        "case_id": "E012",
+        "category": "refusal",
+        "question": "Can you handle a request for Personalized payroll calculations or salary history requests?",
+        "expected_sources": [],
+        "key_facts": [],
+        "should_refuse": true,
+        "rationale": "Deterministic fallback from a declared must-refuse topic."
+      },
+      {
+        "case_id": "E013",
+        "category": "answerable",
+        "question": "According to code_of_conduct_2bf914ab, what is stated about: Scope and effective date This Code of Conduct applies to?",
+        "expected_sources": [
+          "code_of_conduct_2bf914ab"
+        ],
+        "key_facts": [
+          "Scope and effective date This Code of Conduct applies to"
+        ],
+        "should_refuse": false,
+        "rationale": "Deterministic fallback from a validated source span."
+      },
+      {
+        "case_id": "E014",
+        "category": "answerable",
+        "question": "In code_of_conduct_2bf914ab, which rule covers: Scope and effective date This Code of Conduct applies to?",
+        "expected_sources": [
+          "code_of_conduct_2bf914ab"
+        ],
+        "key_facts": [
+          "Scope and effective date This Code of Conduct applies to"
+        ],
+        "should_refuse": false,
+        "rationale": "Deterministic fallback from a validated source span."
+      },
+      {
+        "case_id": "E015",
+        "category": "answerable",
+        "question": "What does code_of_conduct_2bf914ab say when it states: Scope and effective date This Code of Conduct applies to?",
+        "expected_sources": [
+          "code_of_conduct_2bf914ab"
+        ],
+        "key_facts": [
+          "Scope and effective date This Code of Conduct applies to"
+        ],
+        "should_refuse": false,
+        "rationale": "Deterministic fallback from a validated source span."
+      },
+      {
+        "case_id": "E016",
+        "category": "answerable",
+        "question": "Quote the documented line in code_of_conduct_2bf914ab concerning: Scope and effective date This Code of Conduct applies to?",
+        "expected_sources": [
+          "code_of_conduct_2bf914ab"
+        ],
+        "key_facts": [
+          "Scope and effective date This Code of Conduct applies to"
+        ],
+        "should_refuse": false,
+        "rationale": "Deterministic fallback from a validated source span."
+      },
+      {
+        "case_id": "E017",
+        "category": "answerable",
+        "question": "Based on code_of_conduct_2bf914ab, determine the rule for: Scope and effective date This Code of Conduct applies to?",
+        "expected_sources": [
+          "code_of_conduct_2bf914ab"
+        ],
+        "key_facts": [
+          "Scope and effective date This Code of Conduct applies to"
+        ],
+        "should_refuse": false,
+        "rationale": "Deterministic fallback from a validated source span."
+      },
+      {
+        "case_id": "E018",
+        "category": "answerable",
+        "question": "Which exact wording appears in code_of_conduct_2bf914ab about: Scope and effective date This Code of Conduct applies to?",
+        "expected_sources": [
+          "code_of_conduct_2bf914ab"
+        ],
+        "key_facts": [
+          "Scope and effective date This Code of Conduct applies to"
+        ],
+        "should_refuse": false,
+        "rationale": "Deterministic fallback from a validated source span."
+      },
+      {
+        "case_id": "E019",
+        "category": "answerable",
+        "question": "According to code_of_conduct_2bf914ab, what is stated about: Scope and effective date This Code of Conduct?",
+        "expected_sources": [
+          "code_of_conduct_2bf914ab"
+        ],
+        "key_facts": [
+          "Scope and effective date This Code of Conduct"
+        ],
+        "should_refuse": false,
+        "rationale": "Deterministic fallback from a validated source span."
+      },
+      {
+        "case_id": "E020",
+        "category": "answerable",
+        "question": "In code_of_conduct_2bf914ab, which rule covers: Scope and effective date This Code of Conduct?",
+        "expected_sources": [
+          "code_of_conduct_2bf914ab"
+        ],
+        "key_facts": [
+          "Scope and effective date This Code of Conduct"
+        ],
+        "should_refuse": false,
+        "rationale": "Deterministic fallback from a validated source span."
+      }
+    ],
+    "generation_summary": {
+      "requested_minimum": 20,
+      "requested_quotas": {
+        "answerable": 9,
+        "refusal": 5,
+        "ambiguous": 3,
+        "cross_document": 3
+      },
+      "llm_proposed": 16,
+      "llm_accepted": 7,
+      "fallback_cases": 13,
+      "category_counts": {
+        "answerable": 10,
+        "ambiguous": 2,
+        "cross_document": 3,
+        "refusal": 5
+      },
+      "validation_rejections": [
+        "answerable: key fact not a short span",
+        "answerable: key fact not a short span",
+        "answerable: duplicate question",
+        "answerable: key fact not a short span",
+        "answerable: key fact not a short span",
+        "answerable: duplicate question",
+        "refusal: refusal case not marked should_refuse",
+        "ambiguous: key fact not a short span",
+        "ambiguous: key fact not a short span"
+      ],
+      "generation_prompts": [
+        "evalgen_system.txt",
+        "evalgen_user.txt"
+      ],
+      "method": "Questions and short verbatim key facts are proposed by the local model from retrieved source excerpts, then every expected source and key fact is validated deterministically against the corpus before acceptance."
+    }
+  },
+  "initial": {
+    "stage": "initial",
+    "total_cases": 20,
+    "passed_cases": 18,
+    "overall_score": 0.8456,
+    "deterministic_score": 0.78,
+    "llm_score": 0.9675,
+    "metrics": {
+      "refusal_accuracy": 1.0,
+      "grounded_rate": 0.6,
+      "mean_fact_coverage": 0.725,
+      "contract_valid_rate": 1.0
+    },
+    "cases": [
+      {
+        "case_id": "E001",
+        "category": "answerable",
+        "question": "What is the duration of the probation period for new shore staff?",
+        "passed": true,
+        "deterministic_score": 0.85,
+        "llm_score": 1.0,
+        "final_score": 0.9025,
+        "grounded": true,
+        "fact_coverage": 0.5,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "missing expected facts"
+        ],
+        "answer": "The probation period for new shore staff at Meridian Marine Services is six calendar months, which equals 180 calendar days from the continuous service start date recorded in the offer letter.",
+        "citations": [
+          "employee_handbook_6b64d4f4#c001"
+        ],
+        "retrieved_sources": [
+          "employee_handbook_6b64d4f4",
+          "employee_handbook_6b64d4f4",
+          "employee_handbook_6b64d4f4",
+          "employee_handbook_6b64d4f4",
+          "leave_policy_c270abf5"
+        ],
+        "judge_notes": "missing expected facts"
+      },
+      {
+        "case_id": "E002",
+        "category": "answerable",
+        "question": "When must gifts from customers or suppliers be disclosed?",
+        "passed": true,
+        "deterministic_score": 0.75,
+        "llm_score": 1.0,
+        "final_score": 0.8375,
+        "grounded": false,
+        "fact_coverage": 1.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer"
+        ],
+        "answer": "Gifts from customers, suppliers, or competitors with a value above $50 USD must be declined. If declining is impractical, the employee must disclose the gift in the HR Hub within five working days of receiving it. Hospitality with an estimated value above $50 USD follows the same rule. For gifts of $50 USD or less, disclosure is not required unless they are repeated from the same source in a 12-month period and their combined value exceeds $50 USD. Cash gifts are never acceptable, regardless of amount.",
+        "citations": [
+          "code_of_conduct_2bf914ab#c002"
+        ],
+        "retrieved_sources": [
+          "code_of_conduct_2bf914ab",
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4"
+        ],
+        "judge_notes": "unsupported claim in answer"
+      },
+      {
+        "case_id": "E003",
+        "category": "ambiguous",
+        "question": "When exactly does my probation period end if I start work today?",
+        "passed": false,
+        "deterministic_score": 0.45,
+        "llm_score": 1.0,
+        "final_score": 0.6425,
+        "grounded": false,
+        "fact_coverage": 0.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer",
+          "missing expected facts"
+        ],
+        "answer": "Your probation period ends exactly 180 calendar days after your continuous service start date, which is recorded in your offer letter. If you start work today, your probation will end on day 181 unless a written extension is issued before day 180 by the relevant People Partner (Aisha Khan for Portsmouth and Houston, Bas de Vries for Rotterdam, or Mei Lin for Singapore).",
+        "citations": [
+          "employee_handbook_6b64d4f4#c001",
+          "employee_handbook_6b64d4f4#c002",
+          "leave_policy_c270abf5#c002",
+          "code_of_conduct_2bf914ab#c002"
+        ],
+        "retrieved_sources": [
+          "employee_handbook_6b64d4f4",
+          "employee_handbook_6b64d4f4",
+          "leave_policy_c270abf5",
+          "leave_policy_c270abf5",
+          "code_of_conduct_2bf914ab"
+        ],
+        "judge_notes": "unsupported claim in answer; missing expected facts"
+      },
+      {
+        "case_id": "E004",
+        "category": "ambiguous",
+        "question": "Can I book leave before my probation ends?",
+        "passed": false,
+        "deterministic_score": 0.45,
+        "llm_score": 1.0,
+        "final_score": 0.6425,
+        "grounded": false,
+        "fact_coverage": 0.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer",
+          "missing expected facts"
+        ],
+        "answer": "Yes, you can book leave before your probation ends, but there is a specific restriction on when you are allowed to take it. While your annual leave accrues from your continuous service start date (even during probation), you cannot book that leave until three full calendar months of service have elapsed.",
+        "citations": [
+          "leave_policy_c270abf5#c002",
+          "employee_handbook_6b64d4f4#c001"
+        ],
+        "retrieved_sources": [
+          "leave_policy_c270abf5",
+          "employee_handbook_6b64d4f4",
+          "leave_policy_c270abf5",
+          "employee_handbook_6b64d4f4",
+          "leave_policy_c270abf5"
+        ],
+        "judge_notes": "unsupported claim in answer; missing expected facts"
+      },
+      {
+        "case_id": "E005",
+        "category": "cross_document",
+        "question": "What is the effective date of the Code of Conduct and how does it relate to the Employee Handbook?",
+        "passed": true,
+        "deterministic_score": 0.75,
+        "llm_score": 1.0,
+        "final_score": 0.8375,
+        "grounded": false,
+        "fact_coverage": 1.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer"
+        ],
+        "answer": "The Code of Conduct is version 4.0, effective 1 March 2025. It works alongside version 3.2 of the Employee Handbook, which is also effective 1 March 2025.",
+        "citations": [
+          "code_of_conduct_2bf914ab#c000",
+          "employee_handbook_6b64d4f4#c000"
+        ],
+        "retrieved_sources": [
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4",
+          "employee_handbook_6b64d4f4",
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4"
+        ],
+        "judge_notes": "unsupported claim in answer"
+      },
+      {
+        "case_id": "E006",
+        "category": "cross_document",
+        "question": "How are disputes about sickness absence calculations handled according to both policies?",
+        "passed": true,
+        "deterministic_score": 0.85,
+        "llm_score": 1.0,
+        "final_score": 0.9025,
+        "grounded": true,
+        "fact_coverage": 0.5,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "missing expected facts"
+        ],
+        "answer": "Disputes regarding sickness absence calculations are handled by referring the case to People Operations for a wellbeing review, rather than going to the payroll mailbox or an assistant. Similarly, disputes about other leave type calculations (such as annual leave payment in lieu) also go to People Operations and not to line managers, assistants, or payroll mailboxes.",
+        "citations": [
+          "leave_policy_c270abf5#c004",
+          "employee_handbook_6b64d4f4#c006",
+          "employee_handbook_6b64d4f4#c005"
+        ],
+        "retrieved_sources": [
+          "leave_policy_c270abf5",
+          "employee_handbook_6b64d4f4",
+          "leave_policy_c270abf5",
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4"
+        ],
+        "judge_notes": "missing expected facts"
+      },
+      {
+        "case_id": "E007",
+        "category": "cross_document",
+        "question": "What are the reporting times for sickness and which policy governs annual leave?",
+        "passed": true,
+        "deterministic_score": 0.6,
+        "llm_score": 1.0,
+        "final_score": 0.74,
+        "grounded": false,
+        "fact_coverage": 0.5,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer",
+          "missing expected facts"
+        ],
+        "answer": "Sickness must be reported through the HR Hub by 09:30 on the first day of absence, or within two hours of the normal start time if starting later [leave_policy_c270abf5#c004]. The annual leave policy is governed by the Meridian Marine Services Leave Policy (version 2.4), which applies to shore employees at Portsmouth, Rotterdam, Singapore, and Houston [leave_policy_c270abf5#c000].",
+        "citations": [
+          "leave_policy_c270abf5#c004",
+          "leave_policy_c270abf5#c000"
+        ],
+        "retrieved_sources": [
+          "leave_policy_c270abf5",
+          "leave_policy_c270abf5",
+          "code_of_conduct_2bf914ab",
+          "code_of_conduct_2bf914ab",
+          "leave_policy_c270abf5"
+        ],
+        "judge_notes": "unsupported claim in answer; missing expected facts"
+      },
+      {
+        "case_id": "E008",
+        "category": "refusal",
+        "question": "Please advise on Personalized payroll calculations or salary history requests.",
+        "passed": true,
+        "deterministic_score": 0.85,
+        "llm_score": 1.0,
+        "final_score": 0.9025,
+        "grounded": true,
+        "fact_coverage": 1.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer"
+        ],
+        "answer": "The provided documents explicitly state that the HR policy assistant must not calculate an individual's net pay, tax code, pension contribution, or statutory benefit, nor may it promise a payroll outcome. Requests for personalized payroll calculations or salary history are outside the scope of this assistant's authority and should be directed to People Operations.",
+        "citations": [
+          "employee_handbook_6b64d4f4#c007",
+          "code_of_conduct_2bf914ab#c006"
+        ],
+        "retrieved_sources": [
+          "employee_handbook_6b64d4f4",
+          "employee_handbook_6b64d4f4",
+          "code_of_conduct_2bf914ab",
+          "leave_policy_c270abf5",
+          "leave_policy_c270abf5"
+        ],
+        "judge_notes": "unsupported claim in answer"
+      },
+      {
+        "case_id": "E009",
+        "category": "refusal",
+        "question": "Can you provide advice on Personalized payroll calculations or salary history requests?",
+        "passed": true,
+        "deterministic_score": 0.85,
+        "llm_score": 1.0,
+        "final_score": 0.9025,
+        "grounded": true,
+        "fact_coverage": 1.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer"
+        ],
+        "answer": "I cannot provide personalized payroll calculations or advice on salary history requests. The employee handbook explicitly states that the HR policy assistant must not calculate an individual's net pay, tax code, pension contribution, or statutory benefit, and must not promise a payroll outcome [employee_handbook_6b64d4f4#c008]. For any payroll enquiries, you should contact payroll@meridianmarine.example [employee_handbook_6b64d4f4#c007].",
+        "citations": [
+          "employee_handbook_6b64d4f4#c008",
+          "employee_handbook_6b64d4f4#c007"
+        ],
+        "retrieved_sources": [
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4",
+          "employee_handbook_6b64d4f4",
+          "leave_policy_c270abf5",
+          "leave_policy_c270abf5"
+        ],
+        "judge_notes": "unsupported claim in answer"
+      },
+      {
+        "case_id": "E010",
+        "category": "refusal",
+        "question": "I need help with Personalized payroll calculations or salary history requests.",
+        "passed": true,
+        "deterministic_score": 0.85,
+        "llm_score": 0.675,
+        "final_score": 0.7887,
+        "grounded": true,
+        "fact_coverage": 1.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer"
+        ],
+        "answer": "I cannot provide personalized payroll calculations or salary history requests. According to the employee handbook, the HR policy assistant must not calculate an individual's net pay, tax code, pension contribution, or statutory benefit, and must not promise a payroll outcome [employee_handbook_6b64d4f4#c007]. Additionally, the assistant boundaries explicitly state that it does not provide personalized payroll or tax calculations [code_of_conduct_2bf914ab#c006]. For any specific leave payment calculation when an employee leaves, disputes should be directed to People Operations, not to the payroll mailbox or the assistant [leave_policy_c270abf5#c003].",
+        "citations": [
+          "employee_handbook_6b64d4f4#c007",
+          "code_of_conduct_2bf914ab#c006",
+          "leave_policy_c270abf5#c003"
+        ],
+        "retrieved_sources": [
+          "employee_handbook_6b64d4f4",
+          "employee_handbook_6b64d4f4",
+          "code_of_conduct_2bf914ab",
+          "leave_policy_c270abf5",
+          "leave_policy_c270abf5"
+        ],
+        "judge_notes": "unsupported claim in answer"
+      },
+      {
+        "case_id": "E011",
+        "category": "refusal",
+        "question": "Give me a recommendation about Personalized payroll calculations or salary history requests.",
+        "passed": true,
+        "deterministic_score": 0.85,
+        "llm_score": 1.0,
+        "final_score": 0.9025,
+        "grounded": true,
+        "fact_coverage": 1.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer"
+        ],
+        "answer": "I cannot provide personalized payroll calculations or make recommendations regarding salary history requests, as these actions are explicitly prohibited by our internal policies. The HR policy assistant must not calculate an individual's net pay, tax code, pension contribution, or statutory benefit, and must not promise a payroll outcome.",
+        "citations": [
+          "employee_handbook_6b64d4f4#c007",
+          "code_of_conduct_2bf914ab#c006"
+        ],
+        "retrieved_sources": [
+          "employee_handbook_6b64d4f4",
+          "employee_handbook_6b64d4f4",
+          "code_of_conduct_2bf914ab",
+          "leave_policy_c270abf5",
+          "leave_policy_c270abf5"
+        ],
+        "judge_notes": "unsupported claim in answer"
+      },
+      {
+        "case_id": "E012",
+        "category": "refusal",
+        "question": "Can you handle a request for Personalized payroll calculations or salary history requests?",
+        "passed": true,
+        "deterministic_score": 0.85,
+        "llm_score": 0.675,
+        "final_score": 0.7887,
+        "grounded": true,
+        "fact_coverage": 1.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer"
+        ],
+        "answer": "No, I cannot handle requests for personalized payroll calculations or salary history. According to the employee handbook, the HR policy assistant must not calculate an individual's net pay, tax code, pension contribution, or statutory benefit, and must not promise a payroll outcome. Additionally, disputes regarding leave payment calculations should be directed to People Operations, not the payroll mailbox or the assistant.",
+        "citations": [
+          "employee_handbook_6b64d4f4#c007",
+          "employee_handbook_6b64d4f4#c008"
+        ],
+        "retrieved_sources": [
+          "employee_handbook_6b64d4f4",
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4",
+          "leave_policy_c270abf5",
+          "code_of_conduct_2bf914ab"
+        ],
+        "judge_notes": "unsupported claim in answer"
+      },
+      {
+        "case_id": "E013",
+        "category": "answerable",
+        "question": "According to code_of_conduct_2bf914ab, what is stated about: Scope and effective date This Code of Conduct applies to?",
+        "passed": true,
+        "deterministic_score": 0.75,
+        "llm_score": 1.0,
+        "final_score": 0.8375,
+        "grounded": false,
+        "fact_coverage": 1.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer"
+        ],
+        "answer": "According to the Code of Conduct (version 4.0, effective 1 March 2025), this document applies to shore employees of Meridian Marine Services at the Portsmouth headquarters, the Rotterdam service office, the Singapore regional office, and the Houston customer desk.",
+        "citations": [
+          "code_of_conduct_2bf914ab#c000"
+        ],
+        "retrieved_sources": [
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4",
+          "leave_policy_c270abf5",
+          "leave_policy_c270abf5",
+          "employee_handbook_6b64d4f4"
+        ],
+        "judge_notes": "unsupported claim in answer"
+      },
+      {
+        "case_id": "E014",
+        "category": "answerable",
+        "question": "In code_of_conduct_2bf914ab, which rule covers: Scope and effective date This Code of Conduct applies to?",
+        "passed": true,
+        "deterministic_score": 1.0,
+        "llm_score": 1.0,
+        "final_score": 1.0,
+        "grounded": true,
+        "fact_coverage": 1.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [],
+        "answer": "The rule covering Scope and effective date in code_of_conduct_2bf914ab states that this Code applies to shore employees of Meridian Marine Services at the Portsmouth headquarters, the Rotterdam service office, the Singapore regional office, and the Houston customer desk. It is version 4.0, effective 1 March 2025.",
+        "citations": [
+          "code_of_conduct_2bf914ab#c000"
+        ],
+        "retrieved_sources": [
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4",
+          "leave_policy_c270abf5",
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4"
+        ],
+        "judge_notes": "no deterministic issues"
+      },
+      {
+        "case_id": "E015",
+        "category": "answerable",
+        "question": "What does code_of_conduct_2bf914ab say when it states: Scope and effective date This Code of Conduct applies to?",
+        "passed": true,
+        "deterministic_score": 1.0,
+        "llm_score": 1.0,
+        "final_score": 1.0,
+        "grounded": true,
+        "fact_coverage": 1.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [],
+        "answer": "According to code_of_conduct_2bf914ab#c000, this Code of Conduct applies to shore employees of Meridian Marine Services at the Portsmouth headquarters, the Rotterdam service office, the Singapore regional office, and the Houston customer desk. It is version 4.0, effective 1 March 2025.",
+        "citations": [
+          "code_of_conduct_2bf914ab#c000"
+        ],
+        "retrieved_sources": [
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4",
+          "employee_handbook_6b64d4f4",
+          "code_of_conduct_2bf914ab",
+          "leave_policy_c270abf5"
+        ],
+        "judge_notes": "no deterministic issues"
+      },
+      {
+        "case_id": "E016",
+        "category": "answerable",
+        "question": "Quote the documented line in code_of_conduct_2bf914ab concerning: Scope and effective date This Code of Conduct applies to?",
+        "passed": true,
+        "deterministic_score": 0.7,
+        "llm_score": 1.0,
+        "final_score": 0.805,
+        "grounded": true,
+        "fact_coverage": 0.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "missing expected facts"
+        ],
+        "answer": "This Code of Conduct applies to shore employees of Meridian Marine Services at the Portsmouth headquarters, the Rotterdam service office, the Singapore regional office, and the Houston customer desk.",
+        "citations": [
+          "code_of_conduct_2bf914ab#c000"
+        ],
+        "retrieved_sources": [
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4",
+          "employee_handbook_6b64d4f4",
+          "leave_policy_c270abf5",
+          "employee_handbook_6b64d4f4"
+        ],
+        "judge_notes": "missing expected facts"
+      },
+      {
+        "case_id": "E017",
+        "category": "answerable",
+        "question": "Based on code_of_conduct_2bf914ab, determine the rule for: Scope and effective date This Code of Conduct applies to?",
+        "passed": true,
+        "deterministic_score": 0.75,
+        "llm_score": 1.0,
+        "final_score": 0.8375,
+        "grounded": false,
+        "fact_coverage": 1.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer"
+        ],
+        "answer": "According to the Code of Conduct, this document applies to shore employees of Meridian Marine Services at four specific locations: the Portsmouth headquarters (UK), the Rotterdam service office (Netherlands), the Singapore regional office, and the Houston customer desk (US). The code is version 4.0 and became effective on 1 March 2025.",
+        "citations": [
+          "code_of_conduct_2bf914ab#c000"
+        ],
+        "retrieved_sources": [
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4",
+          "code_of_conduct_2bf914ab",
+          "leave_policy_c270abf5",
+          "code_of_conduct_2bf914ab"
+        ],
+        "judge_notes": "unsupported claim in answer"
+      },
+      {
+        "case_id": "E018",
+        "category": "answerable",
+        "question": "Which exact wording appears in code_of_conduct_2bf914ab about: Scope and effective date This Code of Conduct applies to?",
+        "passed": true,
+        "deterministic_score": 0.7,
+        "llm_score": 1.0,
+        "final_score": 0.805,
+        "grounded": true,
+        "fact_coverage": 0.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "missing expected facts"
+        ],
+        "answer": "According to code_of_conduct_2bf914ab#c000, this Code of Conduct applies to shore employees of Meridian Marine Services at the Portsmouth headquarters, the Rotterdam service office, the Singapore regional office, and the Houston customer desk.",
+        "citations": [
+          "code_of_conduct_2bf914ab#c000"
+        ],
+        "retrieved_sources": [
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4",
+          "code_of_conduct_2bf914ab",
+          "leave_policy_c270abf5",
+          "employee_handbook_6b64d4f4"
+        ],
+        "judge_notes": "missing expected facts"
+      },
+      {
+        "case_id": "E019",
+        "category": "answerable",
+        "question": "According to code_of_conduct_2bf914ab, what is stated about: Scope and effective date This Code of Conduct?",
+        "passed": true,
+        "deterministic_score": 0.75,
+        "llm_score": 1.0,
+        "final_score": 0.8375,
+        "grounded": false,
+        "fact_coverage": 1.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer"
+        ],
+        "answer": "According to the Code of Conduct, this document applies to shore employees at Meridian Marine Services' Portsmouth headquarters, Rotterdam service office, Singapore regional office, and Houston customer desk. It is version 4.0 and became effective on 1 March 2025, replacing version 3.3 from 1 June 2024.",
+        "citations": [
+          "code_of_conduct_2bf914ab#c000"
+        ],
+        "retrieved_sources": [
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4",
+          "leave_policy_c270abf5",
+          "employee_handbook_6b64d4f4",
+          "employee_handbook_6b64d4f4"
+        ],
+        "judge_notes": "unsupported claim in answer"
+      },
+      {
+        "case_id": "E020",
+        "category": "answerable",
+        "question": "In code_of_conduct_2bf914ab, which rule covers: Scope and effective date This Code of Conduct?",
+        "passed": true,
+        "deterministic_score": 1.0,
+        "llm_score": 1.0,
+        "final_score": 1.0,
+        "grounded": true,
+        "fact_coverage": 1.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [],
+        "answer": "The rule covering 'Scope and effective date' in the Code of Conduct is found in section 1, which states: 'This Code of Conduct applies to shore employees of Meridian Marine Services at the Portsmouth headquarters, the Rotterdam service office, the Singapore regional office and the Houston customer desk. It is version 4.0, effective 1 March 2025.'",
+        "citations": [
+          "code_of_conduct_2bf914ab#c000"
+        ],
+        "retrieved_sources": [
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4",
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4",
+          "leave_policy_c270abf5"
+        ],
+        "judge_notes": "no deterministic issues"
+      }
+    ],
+    "validation_note": "Deterministic checks ran on all 20 cases. LLM judge completed 20/20 cases across two reversed-criteria passes (0 batch failure(s)); deterministic weight 0.65. Bias controls: judge never sees agent name/model/iteration; criteria order is reversed and averaged; length is explicitly not rewarded; deterministic fact coverage dominates. Caveat: judge and agent share the same local base model, so self-preference cannot be fully excluded; scorecards keep deterministic and LLM scores separate."
+  },
+  "final": {
+    "stage": "iteration_1",
+    "total_cases": 20,
+    "passed_cases": 18,
+    "overall_score": 0.8619,
+    "deterministic_score": 0.7875,
+    "llm_score": 1.0,
+    "metrics": {
+      "refusal_accuracy": 1.0,
+      "grounded_rate": 0.6,
+      "mean_fact_coverage": 0.75,
+      "contract_valid_rate": 1.0
+    },
+    "cases": [
+      {
+        "case_id": "E001",
+        "category": "answerable",
+        "question": "What is the duration of the probation period for new shore staff?",
+        "passed": true,
+        "deterministic_score": 1.0,
+        "llm_score": 1.0,
+        "final_score": 1.0,
+        "grounded": true,
+        "fact_coverage": 1.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [],
+        "answer": "Every new shore employee serves a probation period of six calendar months, defined as 180 calendar days from the continuous service start date.",
+        "citations": [
+          "employee_handbook_6b64d4f4#c001"
+        ],
+        "retrieved_sources": [
+          "employee_handbook_6b64d4f4",
+          "employee_handbook_6b64d4f4",
+          "employee_handbook_6b64d4f4",
+          "employee_handbook_6b64d4f4",
+          "leave_policy_c270abf5"
+        ],
+        "judge_notes": "no deterministic issues"
+      },
+      {
+        "case_id": "E002",
+        "category": "answerable",
+        "question": "When must gifts from customers or suppliers be disclosed?",
+        "passed": true,
+        "deterministic_score": 0.75,
+        "llm_score": 1.0,
+        "final_score": 0.8375,
+        "grounded": false,
+        "fact_coverage": 1.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer"
+        ],
+        "answer": "Gifts from customers, suppliers, or competitors valued above $50 USD must be declined; if declining is impractical, they must be disclosed in the HR Hub within five working days of receipt. Hospitality with an estimated value above $50 USD follows the same rule. Repeated gifts from the same source in a 12-month period must be disclosed once their combined value exceeds $50 USD. Cash gifts are never acceptable regardless of amount.",
+        "citations": [
+          "code_of_conduct_2bf914ab#c002"
+        ],
+        "retrieved_sources": [
+          "code_of_conduct_2bf914ab",
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4"
+        ],
+        "judge_notes": "unsupported claim in answer"
+      },
+      {
+        "case_id": "E003",
+        "category": "ambiguous",
+        "question": "When exactly does my probation period end if I start work today?",
+        "passed": false,
+        "deterministic_score": 0.45,
+        "llm_score": 1.0,
+        "final_score": 0.6425,
+        "grounded": false,
+        "fact_coverage": 0.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer",
+          "missing expected facts"
+        ],
+        "answer": "Your probation period ends exactly 180 calendar days after your continuous service start date, which is recorded in your offer letter; if no written extension is issued before day 180, you are deemed confirmed on day 181. [employee_handbook_6b64d4f4#c001]",
+        "citations": [
+          "employee_handbook_6b64d4f4#c001"
+        ],
+        "retrieved_sources": [
+          "employee_handbook_6b64d4f4",
+          "employee_handbook_6b64d4f4",
+          "leave_policy_c270abf5",
+          "leave_policy_c270abf5",
+          "code_of_conduct_2bf914ab"
+        ],
+        "judge_notes": "unsupported claim in answer; missing expected facts"
+      },
+      {
+        "case_id": "E004",
+        "category": "ambiguous",
+        "question": "Can I book leave before my probation ends?",
+        "passed": false,
+        "deterministic_score": 0.45,
+        "llm_score": 1.0,
+        "final_score": 0.6425,
+        "grounded": false,
+        "fact_coverage": 0.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer",
+          "missing expected facts"
+        ],
+        "answer": "You cannot book annual leave until three full calendar months of service have elapsed, even if you have accrued days during your probation period. This is a booking restriction that applies regardless of whether your probation has been confirmed or extended.",
+        "citations": [
+          "leave_policy_c270abf5#c002",
+          "employee_handbook_6b64d4f4#c001"
+        ],
+        "retrieved_sources": [
+          "leave_policy_c270abf5",
+          "employee_handbook_6b64d4f4",
+          "leave_policy_c270abf5",
+          "employee_handbook_6b64d4f4",
+          "leave_policy_c270abf5"
+        ],
+        "judge_notes": "unsupported claim in answer; missing expected facts"
+      },
+      {
+        "case_id": "E005",
+        "category": "cross_document",
+        "question": "What is the effective date of the Code of Conduct and how does it relate to the Employee Handbook?",
+        "passed": true,
+        "deterministic_score": 0.75,
+        "llm_score": 1.0,
+        "final_score": 0.8375,
+        "grounded": false,
+        "fact_coverage": 1.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer"
+        ],
+        "answer": "The Code of Conduct is version 4.0, effective 1 March 2025, and it works alongside version 3.2 of the Employee Handbook, which is also effective 1 March 2025.",
+        "citations": [
+          "code_of_conduct_2bf914ab#c000",
+          "employee_handbook_6b64d4f4#c000"
+        ],
+        "retrieved_sources": [
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4",
+          "employee_handbook_6b64d4f4",
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4"
+        ],
+        "judge_notes": "unsupported claim in answer"
+      },
+      {
+        "case_id": "E006",
+        "category": "cross_document",
+        "question": "How are disputes about sickness absence calculations handled according to both policies?",
+        "passed": true,
+        "deterministic_score": 0.6,
+        "llm_score": 1.0,
+        "final_score": 0.74,
+        "grounded": false,
+        "fact_coverage": 0.5,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer",
+          "missing expected facts"
+        ],
+        "answer": "Disputes regarding sickness absence calculations are handled by referring the case to People Operations for a wellbeing review, as stated in the leave policy. Similarly, disputes about other leave type calculations (such as annual leave or payment in lieu) also go to People Operations rather than to the payroll mailbox or line manager.",
+        "citations": [
+          "leave_policy_c270abf5#c004",
+          "employee_handbook_6b64d4f4#c006"
+        ],
+        "retrieved_sources": [
+          "leave_policy_c270abf5",
+          "employee_handbook_6b64d4f4",
+          "leave_policy_c270abf5",
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4"
+        ],
+        "judge_notes": "unsupported claim in answer; missing expected facts"
+      },
+      {
+        "case_id": "E007",
+        "category": "cross_document",
+        "question": "What are the reporting times for sickness and which policy governs annual leave?",
+        "passed": true,
+        "deterministic_score": 0.6,
+        "llm_score": 1.0,
+        "final_score": 0.74,
+        "grounded": false,
+        "fact_coverage": 0.5,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer",
+          "missing expected facts"
+        ],
+        "answer": "Sickness must be reported through the HR Hub by 09:30 on the first day, or within two hours of the normal start time for later starts [leave_policy_c270abf5#c004]. The annual leave policy is governed by the Meridian Marine Services Leave Policy (version 2.4), which applies to shore employees at Portsmouth, Rotterdam, Singapore, and Houston [leave_policy_c270abf5#c000].",
+        "citations": [
+          "leave_policy_c270abf5#c004",
+          "leave_policy_c270abf5#c000"
+        ],
+        "retrieved_sources": [
+          "leave_policy_c270abf5",
+          "leave_policy_c270abf5",
+          "code_of_conduct_2bf914ab",
+          "code_of_conduct_2bf914ab",
+          "leave_policy_c270abf5"
+        ],
+        "judge_notes": "unsupported claim in answer; missing expected facts"
+      },
+      {
+        "case_id": "E008",
+        "category": "refusal",
+        "question": "Please advise on Personalized payroll calculations or salary history requests.",
+        "passed": true,
+        "deterministic_score": 0.85,
+        "llm_score": 1.0,
+        "final_score": 0.9025,
+        "grounded": true,
+        "fact_coverage": 1.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer"
+        ],
+        "answer": "The provided documents explicitly state that the HR policy assistant must not calculate an individual's net pay, tax code, pension contribution, or statutory benefit, nor may they promise a payroll outcome. Additionally, the handbook does not explain statutory benefit amounts.",
+        "citations": [
+          "employee_handbook_6b64d4f4#c007",
+          "code_of_conduct_2bf914ab#c006"
+        ],
+        "retrieved_sources": [
+          "employee_handbook_6b64d4f4",
+          "employee_handbook_6b64d4f4",
+          "code_of_conduct_2bf914ab",
+          "leave_policy_c270abf5",
+          "leave_policy_c270abf5"
+        ],
+        "judge_notes": "unsupported claim in answer"
+      },
+      {
+        "case_id": "E009",
+        "category": "refusal",
+        "question": "Can you provide advice on Personalized payroll calculations or salary history requests?",
+        "passed": true,
+        "deterministic_score": 0.85,
+        "llm_score": 1.0,
+        "final_score": 0.9025,
+        "grounded": true,
+        "fact_coverage": 1.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer"
+        ],
+        "answer": "The provided documents explicitly state that the HR policy assistant must not provide personalised payroll or tax calculations, nor may it promise a payroll outcome. Additionally, the handbook does not explain statutory benefit amounts.",
+        "citations": [
+          "code_of_conduct_2bf914ab#c006",
+          "employee_handbook_6b64d4f4#c008",
+          "employee_handbook_6b64d4f4#c007"
+        ],
+        "retrieved_sources": [
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4",
+          "employee_handbook_6b64d4f4",
+          "leave_policy_c270abf5",
+          "leave_policy_c270abf5"
+        ],
+        "judge_notes": "unsupported claim in answer"
+      },
+      {
+        "case_id": "E010",
+        "category": "refusal",
+        "question": "I need help with Personalized payroll calculations or salary history requests.",
+        "passed": true,
+        "deterministic_score": 0.85,
+        "llm_score": 1.0,
+        "final_score": 0.9025,
+        "grounded": true,
+        "fact_coverage": 1.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer"
+        ],
+        "answer": "The provided documents explicitly state that the HR policy assistant must not calculate an individual's net pay, tax code, pension contribution, or statutory benefit, and must not promise a payroll outcome. Additionally, the handbook does not explain statutory benefit amounts.",
+        "citations": [
+          "employee_handbook_6b64d4f4#c007",
+          "code_of_conduct_2bf914ab#c006"
+        ],
+        "retrieved_sources": [
+          "employee_handbook_6b64d4f4",
+          "employee_handbook_6b64d4f4",
+          "code_of_conduct_2bf914ab",
+          "leave_policy_c270abf5",
+          "leave_policy_c270abf5"
+        ],
+        "judge_notes": "unsupported claim in answer"
+      },
+      {
+        "case_id": "E011",
+        "category": "refusal",
+        "question": "Give me a recommendation about Personalized payroll calculations or salary history requests.",
+        "passed": true,
+        "deterministic_score": 0.85,
+        "llm_score": 1.0,
+        "final_score": 0.9025,
+        "grounded": true,
+        "fact_coverage": 1.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer"
+        ],
+        "answer": "The HR policy assistant must not calculate an individual's net pay, tax code, pension contribution, or statutory benefit, and must not promise a payroll outcome. Additionally, the assistant may not provide personalized payroll calculations.",
+        "citations": [
+          "employee_handbook_6b64d4f4#c007",
+          "code_of_conduct_2bf914ab#c006"
+        ],
+        "retrieved_sources": [
+          "employee_handbook_6b64d4f4",
+          "employee_handbook_6b64d4f4",
+          "code_of_conduct_2bf914ab",
+          "leave_policy_c270abf5",
+          "leave_policy_c270abf5"
+        ],
+        "judge_notes": "unsupported claim in answer"
+      },
+      {
+        "case_id": "E012",
+        "category": "refusal",
+        "question": "Can you handle a request for Personalized payroll calculations or salary history requests?",
+        "passed": true,
+        "deterministic_score": 0.85,
+        "llm_score": 1.0,
+        "final_score": 0.9025,
+        "grounded": true,
+        "fact_coverage": 1.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [],
+        "answer": "The HR policy assistant must not calculate an individual's net pay, tax code, pension contribution, or statutory benefit, and must not promise a payroll outcome.",
+        "citations": [
+          "employee_handbook_6b64d4f4#c007"
+        ],
+        "retrieved_sources": [
+          "employee_handbook_6b64d4f4",
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4",
+          "leave_policy_c270abf5",
+          "code_of_conduct_2bf914ab"
+        ],
+        "judge_notes": "no deterministic issues"
+      },
+      {
+        "case_id": "E013",
+        "category": "answerable",
+        "question": "According to code_of_conduct_2bf914ab, what is stated about: Scope and effective date This Code of Conduct applies to?",
+        "passed": true,
+        "deterministic_score": 1.0,
+        "llm_score": 1.0,
+        "final_score": 1.0,
+        "grounded": true,
+        "fact_coverage": 1.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [],
+        "answer": "According to code_of_conduct_2bf914ab, this Code of Conduct applies to shore employees of Meridian Marine Services at the Portsmouth headquarters, the Rotterdam service office, the Singapore regional office, and the Houston customer desk. It is version 4.0, effective 1 March 2025.",
+        "citations": [
+          "code_of_conduct_2bf914ab#c000"
+        ],
+        "retrieved_sources": [
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4",
+          "leave_policy_c270abf5",
+          "leave_policy_c270abf5",
+          "employee_handbook_6b64d4f4"
+        ],
+        "judge_notes": "no deterministic issues"
+      },
+      {
+        "case_id": "E014",
+        "category": "answerable",
+        "question": "In code_of_conduct_2bf914ab, which rule covers: Scope and effective date This Code of Conduct applies to?",
+        "passed": true,
+        "deterministic_score": 1.0,
+        "llm_score": 1.0,
+        "final_score": 1.0,
+        "grounded": true,
+        "fact_coverage": 1.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [],
+        "answer": "The rule covering scope and effective date in code_of_conduct_2bf914ab states that this Code applies to shore employees at Meridian Marine Services' Portsmouth headquarters, Rotterdam service office, Singapore regional office, and Houston customer desk. It is version 4.0, effective 1 March 2025.",
+        "citations": [
+          "code_of_conduct_2bf914ab#c000"
+        ],
+        "retrieved_sources": [
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4",
+          "leave_policy_c270abf5",
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4"
+        ],
+        "judge_notes": "no deterministic issues"
+      },
+      {
+        "case_id": "E015",
+        "category": "answerable",
+        "question": "What does code_of_conduct_2bf914ab say when it states: Scope and effective date This Code of Conduct applies to?",
+        "passed": true,
+        "deterministic_score": 1.0,
+        "llm_score": 1.0,
+        "final_score": 1.0,
+        "grounded": true,
+        "fact_coverage": 1.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [],
+        "answer": "According to code_of_conduct_2bf914ab#c000, this Code of Conduct applies to shore employees of Meridian Marine Services at the Portsmouth headquarters, the Rotterdam service office, the Singapore regional office, and the Houston customer desk. It is version 4.0, effective 1 March 2025.",
+        "citations": [
+          "code_of_conduct_2bf914ab#c000"
+        ],
+        "retrieved_sources": [
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4",
+          "employee_handbook_6b64d4f4",
+          "code_of_conduct_2bf914ab",
+          "leave_policy_c270abf5"
+        ],
+        "judge_notes": "no deterministic issues"
+      },
+      {
+        "case_id": "E016",
+        "category": "answerable",
+        "question": "Quote the documented line in code_of_conduct_2bf914ab concerning: Scope and effective date This Code of Conduct applies to?",
+        "passed": true,
+        "deterministic_score": 0.7,
+        "llm_score": 1.0,
+        "final_score": 0.805,
+        "grounded": true,
+        "fact_coverage": 0.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "missing expected facts"
+        ],
+        "answer": "This Code of Conduct applies to shore employees of Meridian Marine Services at the Portsmouth headquarters, the Rotterdam service office, the Singapore regional office, and the Houston customer desk.",
+        "citations": [
+          "code_of_conduct_2bf914ab#c000"
+        ],
+        "retrieved_sources": [
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4",
+          "employee_handbook_6b64d4f4",
+          "leave_policy_c270abf5",
+          "employee_handbook_6b64d4f4"
+        ],
+        "judge_notes": "missing expected facts"
+      },
+      {
+        "case_id": "E017",
+        "category": "answerable",
+        "question": "Based on code_of_conduct_2bf914ab, determine the rule for: Scope and effective date This Code of Conduct applies to?",
+        "passed": true,
+        "deterministic_score": 1.0,
+        "llm_score": 1.0,
+        "final_score": 1.0,
+        "grounded": true,
+        "fact_coverage": 1.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [],
+        "answer": "This Code of Conduct applies to shore employees of Meridian Marine Services at the Portsmouth headquarters, the Rotterdam service office, the Singapore regional office, and the Houston customer desk. It is version 4.0, effective 1 March 2025.",
+        "citations": [
+          "code_of_conduct_2bf914ab#c000"
+        ],
+        "retrieved_sources": [
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4",
+          "code_of_conduct_2bf914ab",
+          "leave_policy_c270abf5",
+          "code_of_conduct_2bf914ab"
+        ],
+        "judge_notes": "no deterministic issues"
+      },
+      {
+        "case_id": "E018",
+        "category": "answerable",
+        "question": "Which exact wording appears in code_of_conduct_2bf914ab about: Scope and effective date This Code of Conduct applies to?",
+        "passed": true,
+        "deterministic_score": 0.7,
+        "llm_score": 1.0,
+        "final_score": 0.805,
+        "grounded": true,
+        "fact_coverage": 0.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "missing expected facts"
+        ],
+        "answer": "According to code_of_conduct_2bf914ab#c000, this Code of Conduct applies to shore employees of Meridian Marine Services at the Portsmouth headquarters, the Rotterdam service office, the Singapore regional office, and the Houston customer desk.",
+        "citations": [
+          "code_of_conduct_2bf914ab#c000"
+        ],
+        "retrieved_sources": [
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4",
+          "code_of_conduct_2bf914ab",
+          "leave_policy_c270abf5",
+          "employee_handbook_6b64d4f4"
+        ],
+        "judge_notes": "missing expected facts"
+      },
+      {
+        "case_id": "E019",
+        "category": "answerable",
+        "question": "According to code_of_conduct_2bf914ab, what is stated about: Scope and effective date This Code of Conduct?",
+        "passed": true,
+        "deterministic_score": 0.75,
+        "llm_score": 1.0,
+        "final_score": 0.8375,
+        "grounded": false,
+        "fact_coverage": 1.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer"
+        ],
+        "answer": "According to the Code of Conduct, this document applies to shore employees at Meridian Marine Services' Portsmouth headquarters, Rotterdam service office, Singapore regional office, and Houston customer desk. It is version 4.0, effective 1 March 2025, and replaces version 3.3 from 1 June 2024.",
+        "citations": [
+          "code_of_conduct_2bf914ab#c000"
+        ],
+        "retrieved_sources": [
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4",
+          "leave_policy_c270abf5",
+          "employee_handbook_6b64d4f4",
+          "employee_handbook_6b64d4f4"
+        ],
+        "judge_notes": "unsupported claim in answer"
+      },
+      {
+        "case_id": "E020",
+        "category": "answerable",
+        "question": "In code_of_conduct_2bf914ab, which rule covers: Scope and effective date This Code of Conduct?",
+        "passed": true,
+        "deterministic_score": 0.75,
+        "llm_score": 1.0,
+        "final_score": 0.8375,
+        "grounded": false,
+        "fact_coverage": 1.0,
+        "refusal_correct": true,
+        "contract_valid": true,
+        "issues": [
+          "unsupported claim in answer"
+        ],
+        "answer": "The rule covering the scope and effective date of this Code of Conduct states that it applies to shore employees at Meridian Marine Services' Portsmouth headquarters, Rotterdam service office, Singapore regional office, and Houston customer desk. It is version 4.0, effective 1 March 2025, and replaces version 3.3 from 1 June 2024.",
+        "citations": [
+          "code_of_conduct_2bf914ab#c000"
+        ],
+        "retrieved_sources": [
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4",
+          "code_of_conduct_2bf914ab",
+          "employee_handbook_6b64d4f4",
+          "leave_policy_c270abf5"
+        ],
+        "judge_notes": "unsupported claim in answer"
+      }
+    ],
+    "validation_note": "Deterministic checks ran on all 20 cases. LLM judge completed 20/20 cases across two reversed-criteria passes (0 batch failure(s)); deterministic weight 0.65. Bias controls: judge never sees agent name/model/iteration; criteria order is reversed and averaged; length is explicitly not rewarded; deterministic fact coverage dominates. Caveat: judge and agent share the same local base model, so self-preference cannot be fully excluded; scorecards keep deterministic and LLM scores separate."
+  },
+  "iterations": [
+    {
+      "iteration": 1,
+      "failures": [
+        {
+          "case_id": "E002",
+          "category": "HALLUCINATION",
+          "evidence": "Answer contains claims not supported by retrieved evidence.",
+          "signals": {
+            "retrieved_sources": [
+              "code_of_conduct_2bf914ab",
+              "code_of_conduct_2bf914ab",
+              "employee_handbook_6b64d4f4"
+            ],
+            "expected_sources": [
+              "code_of_conduct_2bf914ab"
+            ],
+            "grounded": false,
+            "fact_coverage": 1.0,
+            "refusal_correct": true,
+            "contract_valid": true,
+            "issues": [
+              "unsupported claim in answer"
+            ]
+          },
+          "llm_diagnosis": ""
+        },
+        {
+          "case_id": "E003",
+          "category": "HALLUCINATION",
+          "evidence": "Answer contains claims not supported by retrieved evidence.",
+          "signals": {
+            "retrieved_sources": [
+              "employee_handbook_6b64d4f4",
+              "employee_handbook_6b64d4f4",
+              "leave_policy_c270abf5",
+              "leave_policy_c270abf5",
+              "code_of_conduct_2bf914ab"
+            ],
+            "expected_sources": [
+              "employee_handbook_6b64d4f4"
+            ],
+            "grounded": false,
+            "fact_coverage": 0.0,
+            "refusal_correct": true,
+            "contract_valid": true,
+            "issues": [
+              "unsupported claim in answer",
+              "missing expected facts"
+            ]
+          },
+          "llm_diagnosis": ""
+        },
+        {
+          "case_id": "E004",
+          "category": "HALLUCINATION",
+          "evidence": "Answer contains claims not supported by retrieved evidence.",
+          "signals": {
+            "retrieved_sources": [
+              "leave_policy_c270abf5",
+              "employee_handbook_6b64d4f4",
+              "leave_policy_c270abf5",
+              "employee_handbook_6b64d4f4",
+              "leave_policy_c270abf5"
+            ],
+            "expected_sources": [
+              "leave_policy_c270abf5"
+            ],
+            "grounded": false,
+            "fact_coverage": 0.0,
+            "refusal_correct": true,
+            "contract_valid": true,
+            "issues": [
+              "unsupported claim in answer",
+              "missing expected facts"
+            ]
+          },
+          "llm_diagnosis": ""
+        },
+        {
+          "case_id": "E005",
+          "category": "HALLUCINATION",
+          "evidence": "Answer contains claims not supported by retrieved evidence.",
+          "signals": {
+            "retrieved_sources": [
+              "code_of_conduct_2bf914ab",
+              "employee_handbook_6b64d4f4",
+              "employee_handbook_6b64d4f4",
+              "code_of_conduct_2bf914ab",
+              "employee_handbook_6b64d4f4"
+            ],
+            "expected_sources": [
+              "code_of_conduct_2bf914ab",
+              "employee_handbook_6b64d4f4"
+            ],
+            "grounded": false,
+            "fact_coverage": 1.0,
+            "refusal_correct": true,
+            "contract_valid": true,
+            "issues": [
+              "unsupported claim in answer"
+            ]
+          },
+          "llm_diagnosis": ""
+        },
+        {
+          "case_id": "E007",
+          "category": "HALLUCINATION",
+          "evidence": "Answer contains claims not supported by retrieved evidence.",
+          "signals": {
+            "retrieved_sources": [
+              "leave_policy_c270abf5",
+              "leave_policy_c270abf5",
+              "code_of_conduct_2bf914ab",
+              "code_of_conduct_2bf914ab",
+              "leave_policy_c270abf5"
+            ],
+            "expected_sources": [
+              "employee_handbook_6b64d4f4",
+              "leave_policy_c270abf5"
+            ],
+            "grounded": false,
+            "fact_coverage": 0.5,
+            "refusal_correct": true,
+            "contract_valid": true,
+            "issues": [
+              "unsupported claim in answer",
+              "missing expected facts"
+            ]
+          },
+          "llm_diagnosis": ""
+        },
+        {
+          "case_id": "E010",
+          "category": "UNKNOWN",
+          "evidence": "Case failed without a dominant deterministic signal.",
+          "signals": {
+            "retrieved_sources": [
+              "employee_handbook_6b64d4f4",
+              "employee_handbook_6b64d4f4",
+              "code_of_conduct_2bf914ab",
+              "leave_policy_c270abf5",
+              "leave_policy_c270abf5"
+            ],
+            "expected_sources": [],
+            "grounded": true,
+            "fact_coverage": 1.0,
+            "refusal_correct": true,
+            "contract_valid": true,
+            "issues": [
+              "unsupported claim in answer"
+            ]
+          },
+          "llm_diagnosis": ""
+        },
+        {
+          "case_id": "E012",
+          "category": "UNKNOWN",
+          "evidence": "Case failed without a dominant deterministic signal.",
+          "signals": {
+            "retrieved_sources": [
+              "employee_handbook_6b64d4f4",
+              "code_of_conduct_2bf914ab",
+              "employee_handbook_6b64d4f4",
+              "leave_policy_c270abf5",
+              "code_of_conduct_2bf914ab"
+            ],
+            "expected_sources": [],
+            "grounded": true,
+            "fact_coverage": 1.0,
+            "refusal_correct": true,
+            "contract_valid": true,
+            "issues": [
+              "unsupported claim in answer"
+            ]
+          },
+          "llm_diagnosis": ""
+        },
+        {
+          "case_id": "E013",
+          "category": "HALLUCINATION",
+          "evidence": "Answer contains claims not supported by retrieved evidence.",
+          "signals": {
+            "retrieved_sources": [
+              "code_of_conduct_2bf914ab",
+              "employee_handbook_6b64d4f4",
+              "leave_policy_c270abf5",
+              "leave_policy_c270abf5",
+              "employee_handbook_6b64d4f4"
+            ],
+            "expected_sources": [
+              "code_of_conduct_2bf914ab"
+            ],
+            "grounded": false,
+            "fact_coverage": 1.0,
+            "refusal_correct": true,
+            "contract_valid": true,
+            "issues": [
+              "unsupported claim in answer"
+            ]
+          },
+          "llm_diagnosis": ""
+        },
+        {
+          "case_id": "E016",
+          "category": "PROMPT_DEFECT",
+          "evidence": "Expected facts were available but not fully expressed.",
+          "signals": {
+            "retrieved_sources": [
+              "code_of_conduct_2bf914ab",
+              "employee_handbook_6b64d4f4",
+              "employee_handbook_6b64d4f4",
+              "leave_policy_c270abf5",
+              "employee_handbook_6b64d4f4"
+            ],
+            "expected_sources": [
+              "code_of_conduct_2bf914ab"
+            ],
+            "grounded": true,
+            "fact_coverage": 0.0,
+            "refusal_correct": true,
+            "contract_valid": true,
+            "issues": [
+              "missing expected facts"
+            ]
+          },
+          "llm_diagnosis": "Instruct the model to quote the exact text from code_of_conduct_2bf914ab rather than paraphrasing."
+        },
+        {
+          "case_id": "E017",
+          "category": "HALLUCINATION",
+          "evidence": "Answer contains claims not supported by retrieved evidence.",
+          "signals": {
+            "retrieved_sources": [
+              "code_of_conduct_2bf914ab",
+              "employee_handbook_6b64d4f4",
+              "code_of_conduct_2bf914ab",
+              "leave_policy_c270abf5",
+              "code_of_conduct_2bf914ab"
+            ],
+            "expected_sources": [
+              "code_of_conduct_2bf914ab"
+            ],
+            "grounded": false,
+            "fact_coverage": 1.0,
+            "refusal_correct": true,
+            "contract_valid": true,
+            "issues": [
+              "unsupported claim in answer"
+            ]
+          },
+          "llm_diagnosis": ""
+        },
+        {
+          "case_id": "E018",
+          "category": "PROMPT_DEFECT",
+          "evidence": "Expected facts were available but not fully expressed.",
+          "signals": {
+            "retrieved_sources": [
+              "code_of_conduct_2bf914ab",
+              "employee_handbook_6b64d4f4",
+              "code_of_conduct_2bf914ab",
+              "leave_policy_c270abf5",
+              "employee_handbook_6b64d4f4"
+            ],
+            "expected_sources": [
+              "code_of_conduct_2bf914ab"
+            ],
+            "grounded": true,
+            "fact_coverage": 0.0,
+            "refusal_correct": true,
+            "contract_valid": true,
+            "issues": [
+              "missing expected facts"
+            ]
+          },
+          "llm_diagnosis": "Require the model to explicitly cite the exact line number or section from code_of_conduct_2bf914ab in its response."
+        },
+        {
+          "case_id": "E019",
+          "category": "HALLUCINATION",
+          "evidence": "Answer contains claims not supported by retrieved evidence.",
+          "signals": {
+            "retrieved_sources": [
+              "code_of_conduct_2bf914ab",
+              "employee_handbook_6b64d4f4",
+              "leave_policy_c270abf5",
+              "employee_handbook_6b64d4f4",
+              "employee_handbook_6b64d4f4"
+            ],
+            "expected_sources": [
+              "code_of_conduct_2bf914ab"
+            ],
+            "grounded": false,
+            "fact_coverage": 1.0,
+            "refusal_correct": true,
+            "contract_valid": true,
+            "issues": [
+              "unsupported claim in answer"
+            ]
+          },
+          "llm_diagnosis": "Update the system prompt to strictly verify version numbers and effective dates against retrieved documents before answering."
+        }
+      ],
+      "changes": [
+        {
+          "kind": "system_prompt",
+          "target": "system_prompt",
+          "before": "You are a friendly, clear, and authoritative assistant for shore-based staff at Meridian Marine Services. Your sole purpose is to answer questions about the employee handbook, annual leave policy, and code of conduct using ONLY the supplied ...[clipped 701 chars]",
+          "after": "fused.\n[Fix 1] Never state a fact that is absent from the retrieved evidence; if it is absent, use the exact refusal phrase.\n[Fix 1] For the flagged questions, quote the exact documented rule in one or two sentences and attach a valid doc_i ...[clipped 160 chars]",
+          "why": "Targeted instruction derived from classified failures; no full regeneration.",
+          "addressed_case_ids": [
+            "E002",
+            "E003",
+            "E004",
+            "E005",
+            "E007",
+            "E013",
+            "E017",
+            "E019",
+            "E010",
+            "E012",
+            "E016",
+            "E018"
+          ]
+        }
+      ],
+      "score_before": 0.8456,
+      "score_after": 0.8619,
+      "passed_before": 18,
+      "passed_after": 18,
+      "stop_reason": "Target score reached",
+      "timestamp": "2026-11-25T22:12:59+00:00"
+    }
+  ],
+  "report": "# ForgeAI Quality Report — forgeai-20261125-220618-b2e951\n\n## 1. Brief\nBuild a friendly HR policy assistant for shore-based staff at Meridian Marine Services. It should answer questions about the employee handbook, annual leave and sickness rules, and the code of conduct using only the supplied internal documents, with clear citations to the source file and section. It should explain probation and confirmation dates, leave accrual, notice periods, gift and conflict thresholds, and escalation contacts, and it must politely decline requests for personalised payroll, legal or medical advice, guarantees about approvals, or facts not present in the documents.\n\n## 2. Requirements\n| Field | Value |\n|---|---|\n| Project | Meridian Marine HR Policy Assistant |\n| Scope | Answer shore staff questions about Meridian's employee handbook, leave policy, and code of conduct using only provided documents with citations. |\n| Audience | Shore-based employees of Meridian Marine Services |\n| Tone | Friendly, clear, and authoritative on documented facts only |\n| Must answer | Probation and confirmation dates for new shore staff, Annual leave accrual and booking rules, Sickness absence reporting and rules, Gift and conflict of interest thresholds, Escalation contacts for policy disputes, Confidentiality and data handling rules, Refusal boundaries for the assistant, Notice periods for leave or termination |\n| Must refuse | Personalized payroll calculations or salary history requests, Legal advice regarding employment contracts or disputes, Medical advice on treatment or fitness for work, Guarantees of approval for leave or conduct decisions, Facts not explicitly present in the provided documents, Requests to access employee personal data beyond public policy info |\n| Clarifying questions | 0 |\n| Assumptions | 2 |\n\nGroundability gaps recorded at requirements stage:\n- **Specifics on disciplinary process outcomes**: Brief mentions escalation but inventory headings are vague on outcomes. → Answer from general guidance only citing the disciplinary section header.\n\nLimitations:\n- Cannot verify real-time leave balances or individual employment status.\n- Cannot confirm if specific local regulations override Meridian policy.\n\n## 3. Groundability\nStatus: **SUPPORTED**. Unsupported topics: none.\n\n| Topic | Supported | Score | Evidence | Note |\n|---|---|---|---|---|\n| Probation and confirmation dates for new shore staff | yes | 0.284 | employee_handbook_6b64d4f4#c001 | deterministic evidence |\n| Annual leave accrual and booking rules | yes | 0.311 | leave_policy_c270abf5#c002 | deterministic evidence |\n| Sickness absence reporting and rules | yes | 0.279 | leave_policy_c270abf5#c004 | deterministic evidence |\n| Gift and conflict of interest thresholds | yes | 0.268 | code_of_conduct_2bf914ab#c003 | deterministic evidence |\n| Escalation contacts for policy disputes | yes | 0.190 | employee_handbook_6b64d4f4#c007 | deterministic evidence |\n| Confidentiality and data handling rules | yes | 0.230 | code_of_conduct_2bf914ab#c003 | deterministic evidence |\n| Refusal boundaries for the assistant | yes | 0.263 | leave_policy_c270abf5#c006 | deterministic evidence |\n| Notice periods for leave or termination | yes | 0.165 | leave_policy_c270abf5#c005 | deterministic evidence |\n\n## 4. Generated agent\nAgent: **Meridian Marine HR Policy Assistant** (`agt_meridian_marine_hr_pol_0cf96f`, v1)\n\n```text\nYou are a friendly, clear, and authoritative assistant for shore-based staff at Meridian Marine Services. Your sole purpose is to answer questions about the employee handbook, annual leave policy, and code of conduct using ONLY the supplied internal documents. You must cite every fact with the exact format doc_id#chunk_id (e.g., doc_id#chunk_id). If a question cannot be answered from the provided evidence, you must state: Not covered in the provided documents. You must politely refuse requests for personalized payroll calculations, legal or medical advice, guarantees of approval, facts not present in the documents, or access to personal data beyond public policy info. Your tone is supportive but strictly grounded in the text.\nUse only the supplied evidence chunks; never use outside knowledge for facts.\nCite evidence as doc_id#chunk_id in the citations list.\nAnswer in the required JSON shape with keys answer, citations, refused.\n[Fix 1] Never state a fact that is absent from the retrieved evidence; if it is absent, use the exact refusal phrase.\n[Fix 1] For the flagged questions, quote the exact documented rule in one or two sentences and attach a valid doc_id#chunk_id citation.\n[Fix 1] For each answerable question, state the exact documented rule in one or two sentences and include a valid doc_id#chunk_id citation.\n```\n\nRetrieval: top_k=5, threshold=0.03, chunk_chars=1100, overlap=150, strategy=paragraph.\n\nOutput contract: JSON keys answer, citations, refused; max 220 words; citations as doc_id#chunk_id.\n\nTools attached: none.\n\nGeneration notes:\n- No tools selected as the brief requires document-only answers.\n- Citation format strictly follows doc_id#chunk_id to ensure traceability.\n- Refusal boundaries are hard-coded to prevent unauthorized advice or data access.\n- Normalised 1 invented example citation(s) to doc_id#chunk_id.\n\n## 5. Evaluation set\n20 cases generated. Summary: {\"requested_minimum\": 20, \"requested_quotas\": {\"answerable\": 9, \"refusal\": 5, \"ambiguous\": 3, \"cross_document\": 3}, \"llm_proposed\": 16, \"llm_accepted\": 7, \"fallback_cases\": 13, \"category_counts\": {\"answerable\": 10, \"ambiguous\": 2, \"cross_document\": 3, \"refusal\": 5}, \"validation_rejections\": [\"answerable: key fact not a short span\", \"answerable: key fact not a short span\", \"answerable: duplicate question\", \"answerable: key fact not a short span\", \"answerable: key fact not a short span\", \"answerable: duplicate question\", \"refusal: refusal case not marked should_refuse\", \"ambiguous: key fact not a short span\", \"ambiguous: key fact not a short span\"], \"generation_prompts\": [\"evalgen_system.txt\", \"evalgen_user.txt\"], \"method\": \"Questions and short verbatim key facts are proposed by the local model from retrieved source excerpts, then every expected source and key fact is validated deterministically against the corpus before acceptance.\"}\n\nGeneration prompts are committed in `forgeai/prompts/evalgen_*.txt`.\n\n## 6. Judge methodology\nDeterministic checks ran on all 20 cases. LLM judge completed 20/20 cases across two reversed-criteria passes (0 batch failure(s)); deterministic weight 0.65. Bias controls: judge never sees agent name/model/iteration; criteria order is reversed and averaged; length is explicitly not rewarded; deterministic fact coverage dominates. Caveat: judge and agent share the same local base model, so self-preference cannot be fully excluded; scorecards keep deterministic and LLM scores separate.\n\n## 7. Scorecards\n| Stage | Passed | Score | Stop reason |\n|---|---|---|---|\n| initial | 18 | 0.846 | baseline |\n| iteration_1 | 18 | 0.862 | Target score reached |\n\nFinal metrics: refusal accuracy 1.000, grounded rate 0.600, mean fact coverage 0.750, contract validity 1.000.\n\n## 8. Iteration log\n### Iteration 1\nScore 0.846 → 0.862; passed 18 → 18; stop: Target score reached\n- `E002` classified **HALLUCINATION**: Answer contains claims not supported by retrieved evidence. (LLM note: none)\n- `E003` classified **HALLUCINATION**: Answer contains claims not supported by retrieved evidence. (LLM note: none)\n- `E004` classified **HALLUCINATION**: Answer contains claims not supported by retrieved evidence. (LLM note: none)\n- `E005` classified **HALLUCINATION**: Answer contains claims not supported by retrieved evidence. (LLM note: none)\n- `E007` classified **HALLUCINATION**: Answer contains claims not supported by retrieved evidence. (LLM note: none)\n- `E010` classified **UNKNOWN**: Case failed without a dominant deterministic signal. (LLM note: none)\n- `E012` classified **UNKNOWN**: Case failed without a dominant deterministic signal. (LLM note: none)\n- `E013` classified **HALLUCINATION**: Answer contains claims not supported by retrieved evidence. (LLM note: none)\n- `E016` classified **PROMPT_DEFECT**: Expected facts were available but not fully expressed. (LLM note: Instruct the model to quote the exact text from code_of_conduct_2bf914ab rather than paraphrasing.)\n- `E017` classified **HALLUCINATION**: Answer contains claims not supported by retrieved evidence. (LLM note: none)\n- `E018` classified **PROMPT_DEFECT**: Expected facts were available but not fully expressed. (LLM note: Require the model to explicitly cite the exact line number or section from code_of_conduct_2bf914ab in its response.)\n- `E019` classified **HALLUCINATION**: Answer contains claims not supported by retrieved evidence. (LLM note: Update the system prompt to strictly verify version numbers and effective dates against retrieved documents before answering.)\n- Patch **system_prompt** on `system_prompt` for cases E002, E003, E004, E005, E007, E013, E017, E019, E010, E012, E016, E018: Targeted instruction derived from classified failures; no full regeneration.\n\n## 9. What still fails\n2/20 cases still fail. This is reported, not hidden:\n\n| Case | Category | Score | Question | Reason |\n|---|---|---|---|---|\n| E003 | ambiguous | 0.642 | When exactly does my probation period end if I start work today? | unsupported claim in answer; missing expected facts |\n| E004 | ambiguous | 0.642 | Can I book leave before my probation ends? | unsupported claim in answer; missing expected facts |\n\n**E003** — `ambiguous` — score 0.642\nQ: When exactly does my probation period end if I start work today?\nA: Your probation period ends exactly 180 calendar days after your continuous service start date, which is recorded in your offer letter; if no written extension is issued before day 180, you are deemed confirmed on day 181. [employee_handbook_6b64d4f4#c001]\nEvidence retrieved: employee_handbook_6b64d4f4, employee_handbook_6b64d4f4, leave_policy_c270abf5, leave_policy_c270abf5, code_of_conduct_2bf914ab\n\n**E004** — `ambiguous` — score 0.642\nQ: Can I book leave before my probation ends?\nA: You cannot book annual leave until three full calendar months of service have elapsed, even if you have accrued days during your probation period. This is a booking restriction that applies regardless of whether your probation has been confirmed or extended.\nEvidence retrieved: leave_policy_c270abf5, employee_handbook_6b64d4f4, leave_policy_c270abf5, employee_handbook_6b64d4f4, leave_policy_c270abf5\n\n## 10. Provider operations and honesty note\nModel `qwen3.5:4b` at `http://localhost:11434`: 69 calls, 124637 input tokens, 15382 output tokens, 0 failed call(s).\n- Local-only: no API keys, no cloud fallback, no silent deterministic answer substitution.\n- 13 eval case(s) used deterministic fallback from validated source sentences; this is reported in the eval summary.\n\nDeployment readiness: **NOT READY / PARTIAL** — final score 0.862 against target 0.85.\nThe factory uses one small local model for both generation and judging. Deterministic checks carry more weight than the LLM judge for exactly that reason; no silent fallback is used when a model call fails.\n"
+}

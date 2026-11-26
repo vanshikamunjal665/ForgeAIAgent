@@ -1,0 +1,6 @@
+{
+  "path": "extraction/documents.json",
+  "size": 773,
+  "truncated": false,
+  "content": "[\n  {\n    \"doc_id\": \"procurement_policy_e309abb6\",\n    \"filename\": \"procurement_policy.md\",\n    \"kind\": \"md\",\n    \"chars\": 5116,\n    \"chunk_count\": 7,\n    \"sha256\": \"e309abb6ffccd48d03f966e570961b527f02a9e8773ce1d452342b5ac6fd4361\",\n    \"note\": \"\"\n  },\n  {\n    \"doc_id\": \"spares_catalogue_d05ac240\",\n    \"filename\": \"spares_catalogue.csv\",\n    \"kind\": \"csv\",\n    \"chars\": 7055,\n    \"chunk_count\": 8,\n    \"sha256\": \"d05ac240a2c65776a7b26b70cc9bb5ab6d88012a0dba5e2dafcee0312b852e01\",\n    \"note\": \"\"\n  },\n  {\n    \"doc_id\": \"supplier_terms_7c087c9d\",\n    \"filename\": \"supplier_terms.md\",\n    \"kind\": \"md\",\n    \"chars\": 4988,\n    \"chunk_count\": 7,\n    \"sha256\": \"7c087c9db88854b0b7e75efaeaf04a13cb7e15f666986427b4978c75c353c8f1\",\n    \"note\": \"\"\n  }\n]"
+}

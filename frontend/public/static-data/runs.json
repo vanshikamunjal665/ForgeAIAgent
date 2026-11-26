@@ -1,0 +1,18 @@
+[
+  {
+    "run_id": "forgeai-20261125-220618-b2e951",
+    "status": "COMPLETED",
+    "model": "qwen3.5:4b",
+    "score": 0.8619,
+    "run_dir": "C:\\Users\\pc\\Downloads\\forgeai\\demos\\hr_policy\\run",
+    "detail_url": "/api/runs/forgeai-20261125-220618-b2e951"
+  },
+  {
+    "run_id": "forgeai-20261125-223925-14d491",
+    "status": "COMPLETED",
+    "model": "qwen3.5:4b",
+    "score": 0.8225,
+    "run_dir": "C:\\Users\\pc\\Downloads\\forgeai\\demos\\ship_spares\\run",
+    "detail_url": "/api/runs/forgeai-20261125-223925-14d491"
+  }
+]
